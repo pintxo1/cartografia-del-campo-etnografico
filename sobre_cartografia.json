@@ -1,0 +1,1078 @@
+{
+  "titulo": "Cartografía del campo etnográfico",
+  "subtitulo": "Una herramienta interactiva para la reconstrucción relacional, temporal y reflexiva del trabajo de campo.",
+  "metadatos": {
+    "autor": "Daniel Martínez Pérez",
+    "orcid": "https://orcid.org/0000-0001-9366-8752",
+    "correo": "dmartinez@fsof.uned.es",
+    "portal": "https://portalcientifico.uned.es/investigadores/2057037/detalle",
+    "ambito": "España · Uruguay",
+    "anio": 2026,
+    "version": "0.9",
+    "fecha_cierre": null,
+    "doi": null,
+    "repositorio_publico": null,
+    "deposito_previsto": "Zenodo",
+    "licencia_codigo": "MIT",
+    "licencia_contenidos": "CC BY-NC-ND 4.0",
+    "estado_edicion": "Edición preliminar",
+    "fecha_actualizacion": "2026-12-08"
+  },
+  "apartados": [
+    {
+      "id": "presentacion",
+      "titulo": "Presentación",
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": "¿Cómo se constituye un campo etnográfico? ¿A través de qué personas, instituciones, encuentros, acontecimientos y mediaciones se hace posible una investigación antropológica? ¿Cómo se transforman estas relaciones a medida que avanza el trabajo de campo?"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Esta cartografía interactiva surge durante el desarrollo de una investigación doctoral en Antropología Social y Cultural de la Universidad Nacional de Educación a Distancia (UNED), centrada en las relaciones entre prácticas alimentarias, migraciones, memoria, nostalgia y sentidos de pertenencia entre España y Uruguay."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La herramienta reconstruye el proceso mediante el cual se ha ido constituyendo el campo etnográfico durante la preparación y realización de una estancia de investigación en Uruguay en 2026. A través de una representación relacional y temporal, permite explorar las distintas vías de acceso, las mediaciones, los encuentros, las entrevistas, las referencias y las relaciones que han participado en la configuración de la investigación."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "El campo etnográfico se presenta así como una realidad en permanente construcción (Amit, 2000), atravesada por decisiones, contingencias, posibilidades de acceso, encuentros imprevistos, esperas y relaciones que adquieren diferentes significados a lo largo del tiempo.",
+          "partes": [
+            "El campo etnográfico se presenta así como una realidad en permanente construcción (",
+            {
+              "texto": "Amit, 2000",
+              "ref": "amit-2000"
+            },
+            "), atravesada por decisiones, contingencias, posibilidades de acceso, encuentros imprevistos, esperas y relaciones que adquieren diferentes significados a lo largo del tiempo."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La cartografía constituye también un instrumento de reflexividad. Su elaboración ha implicado volver sobre los materiales etnográficos, revisar las categorías utilizadas para describir las relaciones y reconsiderar la posición del propio investigador en el proceso de producción del conocimiento antropológico."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Esta edición pública preliminar documenta la etapa uruguaya de una investigación doctoral que continúa desarrollándose."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Daniel Martínez Pérez  \nInvestigación doctoral en Antropología Social y Cultural  \nUniversidad Nacional de Educación a Distancia (UNED)  \nPrimera edición · Uruguay, 2026"
+        }
+      ]
+    },
+    {
+      "id": "interpretacion",
+      "titulo": "Cómo interpretar la cartografía",
+      "bloques": [
+        {
+          "tipo": "subtitulo",
+          "texto": "Los actores y sus relaciones"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Los nodos representan personas, instituciones, establecimientos, acontecimientos y otros elementos que han adquirido relevancia durante el desarrollo de la investigación."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Las relaciones representan diferentes formas de vinculación documentadas: contactos, mediaciones, recomendaciones, parentescos, encuentros, participaciones en actividades o relaciones históricas, entre otras."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La posición central del investigador responde al propósito metodológico de la herramienta, que reconstruye las condiciones y trayectorias mediante las cuales se ha constituido su campo etnográfico. Esta posición no expresa una centralidad social dentro de las colectividades estudiadas."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Los ámbitos relacionales"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Las envolventes de colores permiten reconocer distintos ámbitos de acceso, participación y conocimiento del campo."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Una persona puede estar relacionada simultáneamente con diferentes ámbitos. Las envolventes facilitan la exploración visual de estas relaciones y no deben interpretarse como grupos sociales cerrados ni como comunidades delimitadas de manera objetiva."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Dos formas de explorar el campo"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La modalidad panorámica permite examinar el conjunto de relaciones incorporadas a la cartografía hasta la fecha de cierre de esta edición."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La modalidad temporal permite reconstruir progresivamente su configuración, observando cuándo se establecieron los contactos, aparecieron nuevas referencias, se realizaron entrevistas o se tuvo conocimiento de relaciones previamente existentes."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Ambas modalidades comparten una misma disposición espacial, facilitando la comparación entre los diferentes momentos de la investigación."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Los ritmos del campo"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La visualización temporal incorpora un relieve gráfico que permite explorar las variaciones semanales en los registros etnográficos."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Las diferentes series permiten distinguir procesos de acceso, entrevistas, encuentros, seguimientos e incorporación de conocimiento relacional."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Estas frecuencias muestran los ritmos de la actividad registrada y de la construcción del conocimiento sobre el campo. No constituyen una medida de la intensidad emocional, afectiva o social de las relaciones."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Identificación de las personas"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "En esta edición pública, los nombres de las personas participantes han sido sustituidos por códigos estables. Esta decisión permite centrar la exploración en las relaciones y los procesos de construcción del campo, limitando al mismo tiempo la exposición pública de las identidades personales."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Los registros etnográficos originales y las equivalencias de los códigos permanecen reservados en el entorno privado de investigación."
+        }
+      ]
+    },
+    {
+      "id": "campo",
+      "titulo": "La construcción relacional del campo",
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": "El campo etnográfico se configura a través de un proceso de establecimiento, transformación y negociación de relaciones. Las posibilidades de acceso, los encuentros, las recomendaciones, las mediaciones institucionales y personales, las dificultades y las oportunidades imprevistas participan en la delimitación de aquello que el investigador llega a conocer. Esta aproximación se inscribe en una tradición antropológica que ha problematizado la concepción del campo como una realidad preexistente y territorialmente delimitada, atendiendo a las condiciones mediante las cuales se construye durante el proceso de investigación (Gupta y Ferguson, 1997; Amit, 2000).",
+          "partes": [
+            "El campo etnográfico se configura a través de un proceso de establecimiento, transformación y negociación de relaciones. Las posibilidades de acceso, los encuentros, las recomendaciones, las mediaciones institucionales y personales, las dificultades y las oportunidades imprevistas participan en la delimitación de aquello que el investigador llega a conocer. Esta aproximación se inscribe en una tradición antropológica que ha problematizado la concepción del campo como una realidad preexistente y territorialmente delimitada, atendiendo a las condiciones mediante las cuales se construye durante el proceso de investigación (",
+            {
+              "texto": "Gupta y Ferguson, 1997",
+              "ref": "gupta-ferguson-1997"
+            },
+            "; ",
+            {
+              "texto": "Amit, 2000",
+              "ref": "amit-2000"
+            },
+            ")."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Esta cartografía propone una aproximación situada a dicho proceso. Su objeto de representación es el entramado de relaciones mediante el cual se ha ido constituyendo un campo de investigación concreto, atendiendo tanto a las relaciones establecidas durante el trabajo etnográfico como a aquellas de cuya existencia se ha tenido conocimiento progresivamente."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "En el contexto de una investigación sobre migraciones y prácticas alimentarias, esta perspectiva permite aproximarse a la diversidad de espacios y actores que intervienen en la producción y circulación de memorias culinarias, experiencias de pertenencia y sentidos atribuidos a la alimentación. El seguimiento de personas, trayectorias y conexiones, desarrollado metodológicamente desde la etnografía multisituada (Marcus, 1995), permite explorar cómo los ámbitos familiares, asociativos, institucionales, comerciales y académicos aparecen entrelazados a través de relaciones que atraviesan sus aparentes fronteras.",
+          "partes": [
+            "En el contexto de una investigación sobre migraciones y prácticas alimentarias, esta perspectiva permite aproximarse a la diversidad de espacios y actores que intervienen en la producción y circulación de memorias culinarias, experiencias de pertenencia y sentidos atribuidos a la alimentación. El seguimiento de personas, trayectorias y conexiones, desarrollado metodológicamente desde la etnografía multisituada (",
+            {
+              "texto": "Marcus, 1995",
+              "ref": "marcus-1995"
+            },
+            "), permite explorar cómo los ámbitos familiares, asociativos, institucionales, comerciales y académicos aparecen entrelazados a través de relaciones que atraviesan sus aparentes fronteras."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La centralidad visual del investigador responde al carácter situado de esta reconstrucción. Desde una concepción del conocimiento que reconoce la parcialidad y las condiciones de producción de toda perspectiva (Haraway, 1988), las relaciones representadas se encuentran condicionadas por la trayectoria del investigador, sus decisiones, sus contactos previos y las posibilidades de acceso que se han producido durante la investigación. Otra persona, partiendo de otras relaciones y formulando otras preguntas, habría construido un campo parcialmente diferente.",
+          "partes": [
+            "La centralidad visual del investigador responde al carácter situado de esta reconstrucción. Desde una concepción del conocimiento que reconoce la parcialidad y las condiciones de producción de toda perspectiva (",
+            {
+              "texto": "Haraway, 1988",
+              "ref": "haraway-1988"
+            },
+            "), las relaciones representadas se encuentran condicionadas por la trayectoria del investigador, sus decisiones, sus contactos previos y las posibilidades de acceso que se han producido durante la investigación. Otra persona, partiendo de otras relaciones y formulando otras preguntas, habría construido un campo parcialmente diferente."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La incorporación de referencias, contactos que no llegaron a materializarse, intentos de acceso y relaciones pendientes permite visibilizar también dimensiones del trabajo etnográfico que habitualmente quedan relegadas en la presentación de los resultados. Estas trayectorias forman parte de las condiciones de producción del conocimiento, incluso cuando no desembocan en entrevistas, observaciones o nuevos vínculos."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La dimensión temporal de la herramienta permite, finalmente, explorar el carácter contingente y acumulativo de este proceso. Cada configuración del campo constituye una situación provisional desde la que se abren, se transforman o se cierran nuevas posibilidades de investigación."
+        }
+      ]
+    },
+    {
+      "id": "construccion",
+      "titulo": "La construcción de la cartografía",
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": "La elaboración de esta herramienta ha formado parte del propio proceso de investigación etnográfica. Su construcción se ha desarrollado paralelamente al trabajo de campo, mediante la revisión sucesiva de los materiales producidos, las relaciones documentadas y las categorías empleadas para representarlas. Esta aproximación se sitúa en el horizonte de una antropología multimodal que explora las posibilidades de diferentes medios y lenguajes tanto en la producción del conocimiento etnográfico como en su comunicación (Collins et al., 2017).",
+          "partes": [
+            "La elaboración de esta herramienta ha formado parte del propio proceso de investigación etnográfica. Su construcción se ha desarrollado paralelamente al trabajo de campo, mediante la revisión sucesiva de los materiales producidos, las relaciones documentadas y las categorías empleadas para representarlas. Esta aproximación se sitúa en el horizonte de una antropología multimodal que explora las posibilidades de diferentes medios y lenguajes tanto en la producción del conocimiento etnográfico como en su comunicación (",
+            {
+              "texto": "Collins et al., 2017",
+              "ref": "collins-2017"
+            },
+            ")."
+          ]
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "De los materiales etnográficos a la representación relacional"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "El diario de campo, las entrevistas, las observaciones, las comunicaciones mantenidas y las fuentes documentales constituyen la base empírica de la cartografía. La transformación de estos materiales en nodos, aristas y registros temporales implica un proceso de selección, categorización e interpretación, inherente a la propia construcción del material empírico en etnografía (Díaz de Rada, 2011). Desde las humanidades digitales, Drucker (2011) ha señalado la necesidad de reconocer el carácter construido e interpretativo de los datos y de trasladar esta consideración a sus formas de representación gráfica.",
+          "partes": [
+            "El diario de campo, las entrevistas, las observaciones, las comunicaciones mantenidas y las fuentes documentales constituyen la base empírica de la cartografía. La transformación de estos materiales en nodos, aristas y registros temporales implica un proceso de selección, categorización e interpretación, inherente a la propia construcción del material empírico en etnografía (",
+            {
+              "texto": "Díaz de Rada, 2011",
+              "ref": "diaz-de-rada-2011"
+            },
+            "). Desde las humanidades digitales, ",
+            {
+              "texto": "Drucker (2011)",
+              "ref": "drucker-2011"
+            },
+            " ha señalado la necesidad de reconocer el carácter construido e interpretativo de los datos y de trasladar esta consideración a sus formas de representación gráfica."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Durante su elaboración ha sido necesario distinguir entre diferentes formas de vinculación. Una recomendación, una presentación personal, una referencia documental o un encuentro espontáneo pueden producir posibilidades de acceso distintas y adquirir significados diferentes en el desarrollo de la investigación."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La revisión de estas categorías ha permitido reconstruir las genealogías de acceso al campo, identificando tanto las mediaciones que hicieron posibles determinados encuentros como las trayectorias que permanecieron abiertas, se interrumpieron o adquirieron nuevas orientaciones."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "La temporalidad del conocimiento etnográfico"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Una de las principales dificultades metodológicas ha consistido en diferenciar el momento en que se establece una relación del momento en que el investigador tiene conocimiento de ella."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Las relaciones familiares, asociativas, institucionales o profesionales pueden preceder ampliamente al inicio de la investigación. Su incorporación a la cartografía temporal responde al proceso mediante el cual han llegado a formar parte del conocimiento etnográfico."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Esta distinción permite reconstruir la evolución del campo desde la perspectiva del investigador, conservando la incertidumbre temporal allí donde los materiales disponibles no permiten establecer una fecha precisa."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Las decisiones de representación visual"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La disposición espacial, las formas, los colores, los trazados y las agrupaciones constituyen decisiones interpretativas que intervienen en la lectura de la cartografía. La producción de materiales visuales forma parte de las prácticas situadas de investigación y requiere una atención reflexiva a sus condiciones de elaboración y representación (Pink, 2021). La configuración gráfica participa así en la producción de significado y en las posibilidades de interpretación de los materiales (Drucker, 2011).",
+          "partes": [
+            "La disposición espacial, las formas, los colores, los trazados y las agrupaciones constituyen decisiones interpretativas que intervienen en la lectura de la cartografía. La producción de materiales visuales forma parte de las prácticas situadas de investigación y requiere una atención reflexiva a sus condiciones de elaboración y representación (",
+            {
+              "texto": "Pink, 2021",
+              "ref": "pink-2021"
+            },
+            "). La configuración gráfica participa así en la producción de significado y en las posibilidades de interpretación de los materiales (",
+            {
+              "texto": "Drucker, 2011",
+              "ref": "drucker-2011"
+            },
+            ")."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Las envolventes permiten reconocer ámbitos relacionales cuya configuración responde a las trayectorias de acceso y conocimiento del campo. Sus límites difusos y sus posibles superposiciones expresan el carácter abierto de estas agrupaciones, aunque la proximidad espacial o la inclusión gráfica no constituyen por sí mismas evidencias de pertenencia social."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Durante el desarrollo de la herramienta, los intentos de incorporar geométricamente todas las vinculaciones de un actor con diferentes ámbitos pusieron de manifiesto la necesidad de distinguir entre agrupación espacial y vinculación relacional. La representación de pertenencias múltiples mediante la extensión de las envolventes dificultaba la lectura del conjunto y generaba asociaciones visuales que podían conducir a interpretaciones equívocas."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La conservación de una misma disposición espacial durante la exploración temporal facilita el reconocimiento de actores y relaciones a medida que se transforma el campo. Esta continuidad permite comparar diferentes momentos de la investigación sin que los cambios en la representación geométrica interfieran en la interpretación de su evolución."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "La cartografía como ejercicio de reflexividad"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La construcción de la herramienta ha propiciado una revisión de las decisiones adoptadas durante el trabajo de campo. La necesidad de explicitar relaciones, distinguir formas de acceso y establecer secuencias temporales ha hecho visibles ambigüedades, discontinuidades y supuestos que podían permanecer implícitos en los registros etnográficos."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La objetivación participante propuesta por Bourdieu (2003) permite situar este ejercicio dentro de una concepción de la reflexividad que somete a examen las condiciones sociales y epistemológicas de producción del conocimiento, incluidas las categorías utilizadas por el propio investigador.",
+          "partes": [
+            "La objetivación participante propuesta por ",
+            {
+              "texto": "Bourdieu (2003)",
+              "ref": "bourdieu-2003"
+            },
+            " permite situar este ejercicio dentro de una concepción de la reflexividad que somete a examen las condiciones sociales y epistemológicas de producción del conocimiento, incluidas las categorías utilizadas por el propio investigador."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "En este sentido, se propone entender la construcción de la cartografía como un ejercicio de reflexividad de segundo orden, centrado en la revisión de las categorías y procedimientos mediante los cuales el investigador representa y organiza su propio proceso de producción de conocimiento."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La representación resultante permanece abierta a modificaciones, nuevas interpretaciones y ampliaciones derivadas de la continuidad de la investigación. Su carácter evolutivo constituye una dimensión metodológica de la herramienta."
+        }
+      ]
+    },
+    {
+      "id": "ritmos",
+      "titulo": "Los ritmos del campo",
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": "El trabajo de campo etnográfico presenta una temporalidad heterogénea, atravesada por momentos de preparación, espera, intensificación, desplazamiento y transformación de las relaciones. La atención a los ritmos permite explorar la articulación entre temporalidades, espacios y prácticas que intervienen en el desarrollo de la investigación (Lefebvre, 2004).",
+          "partes": [
+            "El trabajo de campo etnográfico presenta una temporalidad heterogénea, atravesada por momentos de preparación, espera, intensificación, desplazamiento y transformación de las relaciones. La atención a los ritmos permite explorar la articulación entre temporalidades, espacios y prácticas que intervienen en el desarrollo de la investigación (",
+            {
+              "texto": "Lefebvre, 2004",
+              "ref": "lefebvre-2004"
+            },
+            ")."
+          ]
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "La representación de los ritmos"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La cartografía incorpora una visualización de la distribución semanal de los registros etnográficos que acompaña a la reconstrucción temporal del entramado relacional."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Esta representación permite observar cómo se suceden y superponen diferentes formas de actividad: el establecimiento de contactos, la realización de entrevistas, los encuentros, las gestiones de seguimiento y la incorporación de nuevos conocimientos sobre las relaciones existentes."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Las series representan frecuencias de registros documentados. Su interpretación requiere considerar las condiciones en las que estos registros han sido producidos, así como las decisiones adoptadas durante su sistematización."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Las transformaciones del trabajo de campo"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Durante la preparación y realización de la estancia en Uruguay pueden reconocerse diferentes momentos en la configuración del campo."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Una primera etapa se caracteriza por la búsqueda documental, la identificación de posibles interlocutores y el establecimiento de contactos previos al desplazamiento. Estas actividades permiten observar cómo la construcción del campo comienza antes de la presencia física del investigador en el territorio."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Tras la llegada a Uruguay se produce una intensificación de los encuentros y las entrevistas, acompañada por la apertura de nuevas vías de acceso. A medida que avanza la estancia, la incorporación de establecimientos gastronómicos, actividades asociativas y espacios de sociabilidad amplía las posibilidades de observación y diversifica las formas de participación."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Estas transformaciones presentan continuidades y superposiciones. Las actividades documentales, las entrevistas y los encuentros informales mantienen ritmos propios que pueden coincidir, interrumpirse o adquirir diferente relevancia a lo largo de la investigación."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Los tiempos de espera y las discontinuidades"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La representación permite prestar atención también a los periodos en los que disminuye la frecuencia de los registros. Las esperas, los desplazamientos, los descansos, las gestiones pendientes y las dificultades de acceso forman parte de la experiencia situada del trabajo de campo."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Una menor actividad registrada puede coincidir con procesos de reflexión, revisión documental, elaboración de materiales o mantenimiento de relaciones previamente establecidas. El conocimiento producido durante la investigación difícilmente puede reducirse a la cantidad de encuentros o entrevistas realizadas."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Los límites de la cuantificación"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La visualización de los ritmos constituye una herramienta exploratoria. La frecuencia de los registros permite identificar momentos de transformación del campo y formular preguntas sobre las condiciones que los han propiciado."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Los valores representados no expresan la productividad científica del investigador, la importancia etnográfica de un acontecimiento ni la intensidad afectiva de una relación."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La interpretación de estas variaciones requiere volver a los materiales etnográficos y considerar los contextos en los que se produjeron. La articulación entre la representación gráfica y la lectura cualitativa permite explorar la temporalidad del campo sin reducir su complejidad a una sucesión de indicadores cuantitativos."
+        }
+      ]
+    },
+    {
+      "id": "etica",
+      "titulo": "Ética y límites de la representación",
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": "La representación pública del proceso de construcción del campo etnográfico plantea cuestiones éticas relacionadas con la exposición de las personas, sus relaciones y los contextos en los que se desarrolla la investigación. La responsabilidad hacia quienes participan en ella se extiende a las decisiones adoptadas durante el tratamiento, la interpretación y la difusión de los materiales etnográficos (American Anthropological Association, 2012).",
+          "partes": [
+            "La representación pública del proceso de construcción del campo etnográfico plantea cuestiones éticas relacionadas con la exposición de las personas, sus relaciones y los contextos en los que se desarrolla la investigación. La responsabilidad hacia quienes participan en ella se extiende a las decisiones adoptadas durante el tratamiento, la interpretación y la difusión de los materiales etnográficos (",
+            {
+              "texto": "American Anthropological Association, 2012",
+              "ref": "american-anthropological-association-2012"
+            },
+            ")."
+          ]
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "La protección de las personas participantes"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La cartografía dispone de una versión privada, destinada al trabajo de investigación, y una edición pública, elaborada específicamente para su comunicación y exploración."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "En la edición pública, los nombres de las personas han sido sustituidos por códigos estables. Asimismo, se han revisado los contenidos narrativos y las denominaciones de determinadas entidades para limitar la exposición de información que pueda facilitar su identificación."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La sustitución de los nombres constituye una medida de seudonimización. En una representación relacional, la combinación de acontecimientos, trayectorias y vínculos puede permitir el reconocimiento indirecto de determinadas personas, especialmente entre quienes conocen los contextos representados (Kaiser, 2009). Esta circunstancia requiere una atención continuada a las implicaciones de la difusión pública.",
+          "partes": [
+            "La sustitución de los nombres constituye una medida de seudonimización. En una representación relacional, la combinación de acontecimientos, trayectorias y vínculos puede permitir el reconocimiento indirecto de determinadas personas, especialmente entre quienes conocen los contextos representados (",
+            {
+              "texto": "Kaiser, 2009",
+              "ref": "kaiser-2009"
+            },
+            "). Esta circunstancia requiere una atención continuada a las implicaciones de la difusión pública."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Los materiales etnográficos originales, las comunicaciones personales y las equivalencias de los códigos permanecen reservados en el entorno privado de investigación."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "La parcialidad del campo representado"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La cartografía reconstruye el campo desde una posición situada y necesariamente parcial (Haraway, 1988). Las personas, instituciones y relaciones incorporadas responden a las preguntas de investigación, las posibilidades de acceso y las decisiones adoptadas durante el trabajo etnográfico.",
+          "partes": [
+            "La cartografía reconstruye el campo desde una posición situada y necesariamente parcial (",
+            {
+              "texto": "Haraway, 1988",
+              "ref": "haraway-1988"
+            },
+            "). Las personas, instituciones y relaciones incorporadas responden a las preguntas de investigación, las posibilidades de acceso y las decisiones adoptadas durante el trabajo etnográfico."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La ausencia de determinados actores o relaciones puede responder a múltiples circunstancias: su desconocimiento, la imposibilidad de establecer contacto, su menor relevancia para las preguntas formuladas o la decisión de preservar determinados aspectos de la investigación."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Por tanto, la cartografía no pretende ofrecer una representación exhaustiva de las colectividades migrantes ni de los entramados sociales en los que se desarrolla el trabajo de campo."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Los límites de la interpretación visual"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Las representaciones visuales constituyen formas específicas de producción, organización y comunicación del conocimiento social. Su elaboración implica decisiones relativas a la selección de los materiales, su contextualización y las posibilidades de interpretación que ofrecen a quienes las observan (Harper, 2012; Pink, 2021).",
+          "partes": [
+            "Las representaciones visuales constituyen formas específicas de producción, organización y comunicación del conocimiento social. Su elaboración implica decisiones relativas a la selección de los materiales, su contextualización y las posibilidades de interpretación que ofrecen a quienes las observan (",
+            {
+              "texto": "Harper, 2012",
+              "ref": "harper-2012"
+            },
+            "; ",
+            {
+              "texto": "Pink, 2021",
+              "ref": "pink-2021"
+            },
+            ")."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La interpretación de una imagen requiere considerar tanto las condiciones en las que ha sido producida como los contextos en los que circula y las posiciones desde las que es observada (Rose, 2022). Los trabajos de Edwards (2001) sobre la fotografía permiten reconocer, asimismo, la dimensión relacional e histórica de los objetos visuales, cuya significación se transforma a través de sus usos y contextos de circulación.",
+          "partes": [
+            "La interpretación de una imagen requiere considerar tanto las condiciones en las que ha sido producida como los contextos en los que circula y las posiciones desde las que es observada (",
+            {
+              "texto": "Rose, 2022",
+              "ref": "rose-2022"
+            },
+            "). Los trabajos de ",
+            {
+              "texto": "Edwards (2001)",
+              "ref": "edwards-2001"
+            },
+            " sobre la fotografía permiten reconocer, asimismo, la dimensión relacional e histórica de los objetos visuales, cuya significación se transforma a través de sus usos y contextos de circulación."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "En esta cartografía, la posición de los actores, su proximidad espacial, el número de conexiones y su inclusión en las envolventes deben interpretarse atendiendo a los criterios metodológicos de construcción de la herramienta. La transformación de relaciones sociales en configuraciones visuales introduce posibilidades de interpretación y ambigüedades derivadas de su representación espacial (Venturini et al., 2021).",
+          "partes": [
+            "En esta cartografía, la posición de los actores, su proximidad espacial, el número de conexiones y su inclusión en las envolventes deben interpretarse atendiendo a los criterios metodológicos de construcción de la herramienta. La transformación de relaciones sociales en configuraciones visuales introduce posibilidades de interpretación y ambigüedades derivadas de su representación espacial (",
+            {
+              "texto": "Venturini et al., 2021",
+              "ref": "venturini-2021"
+            },
+            ")."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Una mayor presencia gráfica no implica necesariamente una mayor importancia social, cultural o afectiva. Del mismo modo, una relación escasamente representada puede haber adquirido una relevancia etnográfica considerable. La representación panorámica del campo tampoco debe confundirse con la totalidad de la realidad social investigada, cuya construcción constituye en sí misma un problema teórico y metodológico de la etnografía (Díaz de Rada, 2003).",
+          "partes": [
+            "Una mayor presencia gráfica no implica necesariamente una mayor importancia social, cultural o afectiva. Del mismo modo, una relación escasamente representada puede haber adquirido una relevancia etnográfica considerable. La representación panorámica del campo tampoco debe confundirse con la totalidad de la realidad social investigada, cuya construcción constituye en sí misma un problema teórico y metodológico de la etnografía (",
+            {
+              "texto": "Díaz de Rada, 2003",
+              "ref": "diaz-de-rada-2003"
+            },
+            ")."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Las experiencias migratorias, las memorias culinarias, los afectos y los sentidos de pertenencia que constituyen el objeto de la investigación requieren aproximaciones cualitativas que exceden las posibilidades de una representación relacional. La interpretación de la cartografía debe mantenerse, por tanto, vinculada a los materiales etnográficos y a las condiciones en las que estos han sido producidos."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Una representación abierta y revisable"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Esta edición recoge una etapa concreta de una investigación doctoral en desarrollo. Su carácter provisional implica que las relaciones, las categorías y las interpretaciones podrán revisarse a partir de nuevos materiales y experiencias etnográficas."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La responsabilidad ética comprende también la posibilidad de reconsiderar las decisiones de representación y difusión cuando estas puedan tener consecuencias para las personas y los contextos implicados en la investigación."
+        }
+      ]
+    },
+    {
+      "id": "autoria",
+      "titulo": "Autoría y reproducibilidad",
+      "bloques": [
+        {
+          "tipo": "subtitulo",
+          "texto": "Autoría y contexto académico"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "**Daniel Martínez Pérez**",
+          "partes": [
+            {
+              "texto": "Daniel Martínez Pérez",
+              "estilo": "strong"
+            }
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Investigador predoctoral en Antropología Social y Cultural."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Programa de Doctorado en Diversidad, Subjetividad y Socialización."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Universidad Nacional de Educación a Distancia (UNED)."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La cartografía ha sido concebida y desarrollada en el marco de una investigación doctoral sobre prácticas alimentarias, migraciones, memoria, nostalgia y sentidos de pertenencia entre España y Uruguay."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Su elaboración responde a la necesidad de disponer de una herramienta que permita reconstruir, explorar y someter a revisión el proceso de constitución del campo etnográfico."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Arquitectura y desarrollo de la herramienta"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La cartografía se ha desarrollado mediante tecnologías web y formatos estructurados de almacenamiento de información. Su arquitectura permite distinguir entre los materiales empíricos sistematizados, el modelo relacional, los registros temporales, los contenidos narrativos y los procedimientos de representación visual."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La separación entre estas dimensiones facilita la actualización de los contenidos, la revisión de las categorías y la incorporación de nuevos materiales sin necesidad de reconstruir íntegramente la herramienta."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "El proceso de desarrollo ha incorporado mecanismos de control de versiones y registros de las modificaciones realizadas, permitiendo documentar las sucesivas decisiones metodológicas, editoriales y técnicas."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Transparencia y reproducibilidad"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La reproducibilidad de la herramienta se refiere a la posibilidad de reconstruir la representación a partir de los registros estructurados, los criterios de categorización y los procedimientos de visualización documentados."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Las particularidades de la investigación etnográfica requieren considerar las condiciones relacionales, interpretativas y éticas en las que se producen los materiales. La transparencia metodológica debe articularse con la responsabilidad hacia las personas participantes y con las características epistemológicas de la disciplina (Dilger et al., 2019).",
+          "partes": [
+            "Las particularidades de la investigación etnográfica requieren considerar las condiciones relacionales, interpretativas y éticas en las que se producen los materiales. La transparencia metodológica debe articularse con la responsabilidad hacia las personas participantes y con las características epistemológicas de la disciplina (",
+            {
+              "texto": "Dilger et al., 2019",
+              "ref": "dilger-2019"
+            },
+            ")."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Por ello, la documentación de los procedimientos técnicos y metodológicos se distingue de la difusión de los materiales etnográficos originales, cuyo acceso permanece sujeto a las condiciones de confidencialidad de la investigación."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Transferibilidad metodológica"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Aunque esta cartografía responde a las particularidades de una investigación concreta, su planteamiento metodológico permite explorar posibles aplicaciones en otros contextos etnográficos."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La diferenciación entre actores, relaciones, acontecimientos, mediaciones y registros temporales ofrece una estructura adaptable a investigaciones con diferentes objetos de estudio, escalas y trayectorias de acceso al campo."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Esta transferibilidad requiere revisar las categorías y los procedimientos de representación atendiendo a las particularidades de cada investigación. Su aplicación en otros contextos implica un nuevo ejercicio de construcción metodológica."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Uso de herramientas de inteligencia artificial"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Durante el desarrollo de la cartografía se han empleado herramientas de inteligencia artificial generativa como recursos de asistencia en la programación, la sistematización de materiales, la revisión de contenidos, la elaboración de propuestas gráficas y la documentación técnica."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Las decisiones relativas al planteamiento antropológico, la selección y categorización de los materiales, los criterios de representación y la validación de los contenidos se han desarrollado bajo la dirección y responsabilidad científica del investigador."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "El proceso ha incorporado sucesivas revisiones de las propuestas generadas, contrastándolas con los materiales etnográficos y con los objetivos metodológicos de la herramienta."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Edición y desarrollo"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "**Versión 0.9 · Edición preliminar**",
+          "partes": [
+            {
+              "texto": "Versión 0.9 · Edición preliminar",
+              "estilo": "strong"
+            }
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Actualización de esta edición: 8 de diciembre de 2026. La versión 1.0 se reserva para el cierre de la etapa uruguaya del trabajo de campo."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La cartografía constituye una herramienta en desarrollo. Las futuras ediciones podrán incorporar nuevos materiales, ámbitos de investigación y funcionalidades, conservando la documentación de las transformaciones introducidas."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Licencias y condiciones de uso"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "© 2026 Daniel Martínez Pérez."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "El código fuente de la edición pública de la cartografía se distribuye bajo [licencia MIT](https://opensource.org/license/mit), facilitando su reutilización, modificación y adaptación a otros proyectos de investigación.",
+          "partes": [
+            "El código fuente de la edición pública de la cartografía se distribuye bajo ",
+            {
+              "texto": "licencia MIT",
+              "url": "https://opensource.org/license/mit"
+            },
+            ", facilitando su reutilización, modificación y adaptación a otros proyectos de investigación."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Los textos originales y las composiciones visuales de autoría propia expresamente identificados como licenciados se distribuyen bajo licencia [Creative Commons Atribución-NoComercial-SinDerivadas 4.0 Internacional (CC BY-NC-ND 4.0)](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es).",
+          "partes": [
+            "Los textos originales y las composiciones visuales de autoría propia expresamente identificados como licenciados se distribuyen bajo licencia ",
+            {
+              "texto": "Creative Commons Atribución-NoComercial-SinDerivadas 4.0 Internacional (CC BY-NC-ND 4.0)",
+              "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es"
+            },
+            "."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Estas licencias no se extienden a los materiales etnográficos originales, las entrevistas, las comunicaciones personales, los registros privados, las bases de datos relacionales de investigación ni los materiales sujetos a derechos de terceros."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La reutilización de la obra deberá respetar los derechos de las personas participantes y las condiciones éticas de la investigación."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Identificación académica"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "ORCID: [0000-0001-9366-8752](https://orcid.org/0000-0001-9366-8752)",
+          "partes": [
+            "ORCID: ",
+            {
+              "texto": "0000-0001-9366-8752",
+              "url": "https://orcid.org/0000-0001-9366-8752"
+            }
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Contacto académico: [dmartinez@fsof.uned.es](mailto:dmartinez@fsof.uned.es)",
+          "partes": [
+            "Contacto académico: ",
+            {
+              "texto": "dmartinez@fsof.uned.es",
+              "url": "mailto:dmartinez@fsof.uned.es"
+            }
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "[Portal Científico de la UNED](https://portalcientifico.uned.es/investigadores/2057037/detalle)",
+          "partes": [
+            {
+              "texto": "Portal Científico de la UNED",
+              "url": "https://portalcientifico.uned.es/investigadores/2057037/detalle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bibliografia",
+      "titulo": "Bibliografía",
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": "American Anthropological Association. (2012). *Principles of professional responsibility*. https://ethics.americananthro.org/2012/11/",
+          "partes": [
+            "American Anthropological Association. (2012). ",
+            {
+              "texto": "Principles of professional responsibility",
+              "estilo": "em"
+            },
+            ". ",
+            {
+              "texto": "https://ethics.americananthro.org/2012/11/",
+              "url": "https://ethics.americananthro.org/2012/11/"
+            }
+          ],
+          "referencia": "american-anthropological-association-2012"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Amit, V. (Ed.). (2000). *Constructing the field: Ethnographic fieldwork in the contemporary world*. Routledge. https://www.routledge.com/constructing-the-field-ethnographic-fieldwork-in-the-contemporary-world/amit/p/book/9780415198301",
+          "partes": [
+            "Amit, V. (Ed.). (2000). ",
+            {
+              "texto": "Constructing the field: Ethnographic fieldwork in the contemporary world",
+              "estilo": "em"
+            },
+            ". Routledge. ",
+            {
+              "texto": "https://www.routledge.com/constructing-the-field-ethnographic-fieldwork-in-the-contemporary-world/amit/p/book/9780415198301",
+              "url": "https://www.routledge.com/constructing-the-field-ethnographic-fieldwork-in-the-contemporary-world/amit/p/book/9780415198301"
+            }
+          ],
+          "referencia": "amit-2000"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Bourdieu, P. (2003). Participant objectivation. *Journal of the Royal Anthropological Institute, 9*(2), 281–294. https://doi.org/10.1111/1467-9655.00150",
+          "partes": [
+            "Bourdieu, P. (2003). Participant objectivation. ",
+            {
+              "texto": "Journal of the Royal Anthropological Institute, 9",
+              "estilo": "em"
+            },
+            "(2), 281–294. ",
+            {
+              "texto": "https://doi.org/10.1111/1467-9655.00150",
+              "url": "https://doi.org/10.1111/1467-9655.00150"
+            }
+          ],
+          "referencia": "bourdieu-2003"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Collins, S. G., Durington, M., & Gill, H. (2017). Multimodality: An invitation. *American Anthropologist, 119*(1), 142–146. https://doi.org/10.1111/aman.12826",
+          "partes": [
+            "Collins, S. G., Durington, M., & Gill, H. (2017). Multimodality: An invitation. ",
+            {
+              "texto": "American Anthropologist, 119",
+              "estilo": "em"
+            },
+            "(1), 142–146. ",
+            {
+              "texto": "https://doi.org/10.1111/aman.12826",
+              "url": "https://doi.org/10.1111/aman.12826"
+            }
+          ],
+          "referencia": "collins-2017"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Díaz de Rada, Á. (2003). Las formas del holismo. La construcción teórica de la totalidad en etnografía. *Revista de Dialectología y Tradiciones Populares, 58*(1), 237–262. https://doi.org/10.3989/rdtp.2003.v58.i1.170",
+          "partes": [
+            "Díaz de Rada, Á. (2003). Las formas del holismo. La construcción teórica de la totalidad en etnografía. ",
+            {
+              "texto": "Revista de Dialectología y Tradiciones Populares, 58",
+              "estilo": "em"
+            },
+            "(1), 237–262. ",
+            {
+              "texto": "https://doi.org/10.3989/rdtp.2003.v58.i1.170",
+              "url": "https://doi.org/10.3989/rdtp.2003.v58.i1.170"
+            }
+          ],
+          "referencia": "diaz-de-rada-2003"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Díaz de Rada, Á. (2011). *El taller del etnógrafo: Materiales y herramientas de investigación en etnografía*. UNED. https://portalcientifico.uned.es/documentos/5f88ea6d29995259ef291c23",
+          "partes": [
+            "Díaz de Rada, Á. (2011). ",
+            {
+              "texto": "El taller del etnógrafo: Materiales y herramientas de investigación en etnografía",
+              "estilo": "em"
+            },
+            ". UNED. ",
+            {
+              "texto": "https://portalcientifico.uned.es/documentos/5f88ea6d29995259ef291c23",
+              "url": "https://portalcientifico.uned.es/documentos/5f88ea6d29995259ef291c23"
+            }
+          ],
+          "referencia": "diaz-de-rada-2011"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Dilger, H., Pels, P., & Sleeboom-Faulkner, M. (2019). Guidelines for data management and scientific integrity in ethnography. *Ethnography, 20*(1), 3–7. https://doi.org/10.1177/1466138118819018",
+          "partes": [
+            "Dilger, H., Pels, P., & Sleeboom-Faulkner, M. (2019). Guidelines for data management and scientific integrity in ethnography. ",
+            {
+              "texto": "Ethnography, 20",
+              "estilo": "em"
+            },
+            "(1), 3–7. ",
+            {
+              "texto": "https://doi.org/10.1177/1466138118819018",
+              "url": "https://doi.org/10.1177/1466138118819018"
+            }
+          ],
+          "referencia": "dilger-2019"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Drucker, J. (2011). Humanities approaches to graphical display. *Digital Humanities Quarterly, 5*(1). https://dhq.digitalhumanities.org/vol/5/1/000091/000091.html",
+          "partes": [
+            "Drucker, J. (2011). Humanities approaches to graphical display. ",
+            {
+              "texto": "Digital Humanities Quarterly, 5",
+              "estilo": "em"
+            },
+            "(1). ",
+            {
+              "texto": "https://dhq.digitalhumanities.org/vol/5/1/000091/000091.html",
+              "url": "https://dhq.digitalhumanities.org/vol/5/1/000091/000091.html"
+            }
+          ],
+          "referencia": "drucker-2011"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Edwards, E. (2001). *Raw histories: Photographs, anthropology and museums*. Berg. https://ualresearchonline.arts.ac.uk/id/eprint/1722/",
+          "partes": [
+            "Edwards, E. (2001). ",
+            {
+              "texto": "Raw histories: Photographs, anthropology and museums",
+              "estilo": "em"
+            },
+            ". Berg. ",
+            {
+              "texto": "https://ualresearchonline.arts.ac.uk/id/eprint/1722/",
+              "url": "https://ualresearchonline.arts.ac.uk/id/eprint/1722/"
+            }
+          ],
+          "referencia": "edwards-2001"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Gupta, A., & Ferguson, J. (1997). Discipline and practice: “The field” as site, method, and location in anthropology. En A. Gupta & J. Ferguson (Eds.), *Anthropological locations: Boundaries and grounds of a field science* (pp. 1–46). University of California Press. https://doi.org/10.1525/9780520342392-002",
+          "partes": [
+            "Gupta, A., & Ferguson, J. (1997). Discipline and practice: “The field” as site, method, and location in anthropology. En A. Gupta & J. Ferguson (Eds.), ",
+            {
+              "texto": "Anthropological locations: Boundaries and grounds of a field science",
+              "estilo": "em"
+            },
+            " (pp. 1–46). University of California Press. ",
+            {
+              "texto": "https://doi.org/10.1525/9780520342392-002",
+              "url": "https://doi.org/10.1525/9780520342392-002"
+            }
+          ],
+          "referencia": "gupta-ferguson-1997"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Haraway, D. (1988). Situated knowledges: The science question in feminism and the privilege of partial perspective. *Feminist Studies, 14*(3), 575–599. https://doi.org/10.2307/3178066",
+          "partes": [
+            "Haraway, D. (1988). Situated knowledges: The science question in feminism and the privilege of partial perspective. ",
+            {
+              "texto": "Feminist Studies, 14",
+              "estilo": "em"
+            },
+            "(3), 575–599. ",
+            {
+              "texto": "https://doi.org/10.2307/3178066",
+              "url": "https://doi.org/10.2307/3178066"
+            }
+          ],
+          "referencia": "haraway-1988"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Harper, D. (2012). *Visual sociology*. Routledge. https://catalogue.bnf.fr/ark:/12148/cb43647458v",
+          "partes": [
+            "Harper, D. (2012). ",
+            {
+              "texto": "Visual sociology",
+              "estilo": "em"
+            },
+            ". Routledge. ",
+            {
+              "texto": "https://catalogue.bnf.fr/ark:/12148/cb43647458v",
+              "url": "https://catalogue.bnf.fr/ark:/12148/cb43647458v"
+            }
+          ],
+          "referencia": "harper-2012"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Kaiser, K. (2009). Protecting respondent confidentiality in qualitative research. *Qualitative Health Research, 19*(11), 1632–1641. https://doi.org/10.1177/1049732309350879",
+          "partes": [
+            "Kaiser, K. (2009). Protecting respondent confidentiality in qualitative research. ",
+            {
+              "texto": "Qualitative Health Research, 19",
+              "estilo": "em"
+            },
+            "(11), 1632–1641. ",
+            {
+              "texto": "https://doi.org/10.1177/1049732309350879",
+              "url": "https://doi.org/10.1177/1049732309350879"
+            }
+          ],
+          "referencia": "kaiser-2009"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Lefebvre, H. (2004). *Rhythmanalysis: Space, time and everyday life* (S. Elden & G. Moore, Trads.). Continuum. https://www.bloomsbury.com/uk/rhythmanalysis-9780826472991/",
+          "partes": [
+            "Lefebvre, H. (2004). ",
+            {
+              "texto": "Rhythmanalysis: Space, time and everyday life",
+              "estilo": "em"
+            },
+            " (S. Elden & G. Moore, Trads.). Continuum. ",
+            {
+              "texto": "https://www.bloomsbury.com/uk/rhythmanalysis-9780826472991/",
+              "url": "https://www.bloomsbury.com/uk/rhythmanalysis-9780826472991/"
+            }
+          ],
+          "referencia": "lefebvre-2004"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Marcus, G. E. (1995). Ethnography in/of the world system: The emergence of multi-sited ethnography. *Annual Review of Anthropology, 24*, 95–117. https://doi.org/10.1146/annurev.an.24.100195.000523",
+          "partes": [
+            "Marcus, G. E. (1995). Ethnography in/of the world system: The emergence of multi-sited ethnography. ",
+            {
+              "texto": "Annual Review of Anthropology, 24",
+              "estilo": "em"
+            },
+            ", 95–117. ",
+            {
+              "texto": "https://doi.org/10.1146/annurev.an.24.100195.000523",
+              "url": "https://doi.org/10.1146/annurev.an.24.100195.000523"
+            }
+          ],
+          "referencia": "marcus-1995"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Pink, S. (2021). *Doing visual ethnography* (4.ª ed.). SAGE. https://research.monash.edu/en/publications/doing-visual-ethnography-4th-edition/",
+          "partes": [
+            "Pink, S. (2021). ",
+            {
+              "texto": "Doing visual ethnography",
+              "estilo": "em"
+            },
+            " (4.ª ed.). SAGE. ",
+            {
+              "texto": "https://research.monash.edu/en/publications/doing-visual-ethnography-4th-edition/",
+              "url": "https://research.monash.edu/en/publications/doing-visual-ethnography-4th-edition/"
+            }
+          ],
+          "referencia": "pink-2021"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Rose, G. (2022). *Visual methodologies: An introduction to researching with visual materials* (5.ª ed.). SAGE. https://www.sagepub.com/shop/buy-a-book/visual-methodologies-5-277282",
+          "partes": [
+            "Rose, G. (2022). ",
+            {
+              "texto": "Visual methodologies: An introduction to researching with visual materials",
+              "estilo": "em"
+            },
+            " (5.ª ed.). SAGE. ",
+            {
+              "texto": "https://www.sagepub.com/shop/buy-a-book/visual-methodologies-5-277282",
+              "url": "https://www.sagepub.com/shop/buy-a-book/visual-methodologies-5-277282"
+            }
+          ],
+          "referencia": "rose-2022"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Venturini, T., Jacomy, M., & Jensen, P. (2021). What do we see when we look at networks: Visual network analysis, relational ambiguity, and force-directed layouts. *Big Data & Society, 8*(1). https://doi.org/10.1177/20539517211018488",
+          "partes": [
+            "Venturini, T., Jacomy, M., & Jensen, P. (2021). What do we see when we look at networks: Visual network analysis, relational ambiguity, and force-directed layouts. ",
+            {
+              "texto": "Big Data & Society, 8",
+              "estilo": "em"
+            },
+            "(1). ",
+            {
+              "texto": "https://doi.org/10.1177/20539517211018488",
+              "url": "https://doi.org/10.1177/20539517211018488"
+            }
+          ],
+          "referencia": "venturini-2021"
+        }
+      ]
+    }
+  ]
+}

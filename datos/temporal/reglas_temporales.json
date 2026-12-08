@@ -1,0 +1,106 @@
+{
+  "version": "D2-01",
+  "inicio": "2026-02-26",
+  "corte": "2026-12-07",
+  "categorias": {
+    "red_inicial": "contexto_inicial",
+    "vinculo_preexistente": "contexto_inicial",
+    "identificacion": "identificacion",
+    "intento_contacto": "intento",
+    "reactivacion_contacto": "intento",
+    "contacto_establecido": "respuesta",
+    "respuesta_recibida": "respuesta",
+    "respuesta_seguimiento": "respuesta",
+    "encuentro": "encuentro",
+    "encuentro_breve": "encuentro",
+    "visita_realizada": "encuentro",
+    "entrevista_realizada": "entrevista",
+    "mediacion": "mediacion",
+    "facilitacion": "mediacion",
+    "derivacion": "mediacion",
+    "referencia": "referencia",
+    "comunicacion_sobre_contacto": "referencia",
+    "mediacion_o_contacto": "referencia",
+    "mediacion_intentada": "mediacion_intentada",
+    "intento_contacto_indirecto": "mediacion_intentada",
+    "seguimiento_indirecto": "mediacion_intentada",
+    "vinculo_documentado": "contexto",
+    "vinculo_conocido": "contexto",
+    "vinculo_reconocido": "contexto",
+    "participacion_o_vinculo_evento": "contexto",
+    "actividad_realizada": "actividad",
+    "seguimiento": "seguimiento",
+    "seguimiento_contacto": "seguimiento",
+    "seguimiento_solicitud_mediacion": "seguimiento",
+    "invitacion_recibida": "gestion",
+    "reenvio_confirmado": "gestion",
+    "concertacion_cita": "gestion",
+    "suspension_seguimiento": "suspension",
+    "pendiente_fecha": "sin_fecha"
+  },
+  "aristas_sin_activacion": [
+    "r-86d61f5a7216",
+    "r-2dc852f75c17"
+  ],
+  "aristas_con_alerta": [],
+  "excepciones_evento": {
+    "t-0185429bc20f": {
+      "categoria": "gestion"
+    },
+    "t-3f6a67cca793": {
+      "categoria": "referencia",
+      "alerta": "Advertencia documental"
+    },
+    "t-50c299efcbdf": {
+      "estado_nodo": "contacto",
+      "id_nodo_estado": "n-d7e61db3749e"
+    },
+    "t-5649f14c6766": {
+      "categoria": "contexto"
+    },
+    "t-62ecafda0298": {
+      "estado_nodo": "contacto",
+      "id_nodo_estado": "n-668e9e2e2cb0"
+    },
+    "t-6af912c57ca4": {
+      "categoria": "encuentro"
+    },
+    "t-773f2b3c3aad": {
+      "categoria": "gestion"
+    },
+    "t-9d36a975261d": {
+      "categoria": "seguimiento",
+      "alerta": "Advertencia documental"
+    },
+    "t-bb1b9a55954e": {
+      "categoria": "contexto"
+    },
+    "t-d1c3c2071f0d": {
+      "categoria": "sin_fecha",
+      "ocultar_temporal": true
+    },
+    "t-f7a6787e4941": {
+      "estado_nodo": "encuentro",
+      "id_nodo_estado": "n-076b75ca4230"
+    }
+  },
+  "evidencia_corte": [
+    {
+      "fecha": "2026-12-07",
+      "id_arista": "r-1763f89b29b8",
+      "estado": "seguimiento_sin_respuesta",
+      "conservar_estado_nodo": true,
+      "fuente": "Registro etnográfico privado (no publicado)."
+    }
+  ],
+  "notas_contexto": [
+    {
+      "fecha": "2026-11-20",
+      "id_nodo": "n-18761c25c962",
+      "tipo": "suspension_entrevista",
+      "fuente": "Registro etnográfico privado (no publicado).",
+      "nota": "Seguimiento contextual documentado; detalle reservado."
+    }
+  ],
+  "modelo_sha256": "bef4af435b7f5f29524a38ede7be06392871129d22bab0ae3dd3c7a690fd0e2f"
+}
