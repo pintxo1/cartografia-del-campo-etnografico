@@ -23,3 +23,7 @@ El [aviso MIT](licencias/MIT.txt) cubre el código original de la edición públ
 - En smartphones y tabletas, el menú lateral, el calendario plegable, las fichas superpuestas y los gestos táctiles dejan más superficie para el mapa.
 
 La adaptación móvil se comprobó con emulación táctil de Chromium. Queda pendiente la revisión en dispositivos reales, incluido Safari.
+
+## Estadísticas de la edición pública
+
+La edición servida desde la URL oficial incorpora Cloudflare Web Analytics para estadísticas agregadas de audiencia y rendimiento, sin cookies de seguimiento ni eventos personalizados sobre la exploración. Las copias locales quedan fuera de la medición. [Documentación oficial](https://developers.cloudflare.com/web-analytics/) · [Política de privacidad](https://www.cloudflare.com/privacypolicy/)

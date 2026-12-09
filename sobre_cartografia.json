@@ -549,6 +549,23 @@
         {
           "tipo": "parrafo",
           "texto": "La responsabilidad ética comprende también la posibilidad de reconsiderar las decisiones de representación y difusión cuando estas puedan tener consecuencias para las personas y los contextos implicados en la investigación."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La edición pública incorpora Cloudflare Web Analytics para obtener estadísticas agregadas de audiencia y rendimiento. El servicio se utiliza sin cookies de seguimiento y sin instrumentación específica de las consultas etnográficas realizadas por los visitantes. Documentación oficial de Cloudflare Web Analytics · Política de privacidad de Cloudflare.",
+          "partes": [
+            "La edición pública incorpora Cloudflare Web Analytics para obtener estadísticas agregadas de audiencia y rendimiento. El servicio se utiliza sin cookies de seguimiento y sin instrumentación específica de las consultas etnográficas realizadas por los visitantes. ",
+            {
+              "texto": "Documentación oficial de Cloudflare Web Analytics",
+              "url": "https://developers.cloudflare.com/web-analytics/"
+            },
+            " · ",
+            {
+              "texto": "Política de privacidad de Cloudflare",
+              "url": "https://www.cloudflare.com/privacypolicy/"
+            },
+            "."
+          ]
         }
       ]
     },
