@@ -34,6 +34,8 @@ const TEMPORAL_VIEWBOX = [-24, -24, 1848, 1148];
 let consolidated = null;
 let activeMode = "panorama";
 let activeDoor = null;
+let activeAccessGroup = "";
+const areaDetails = new Map();
 let activeSubnets = new Set();
 let shortLabels = {};
 let labelOffsets = {};
@@ -107,7 +109,9 @@ async function load() {
   if (!response.ok) throw new Error("No se pudieron cargar los datos derivados");
   const payload = await response.json();
   consolidated = payload;
-  nodeData = Object.fromEntries(payload.nodos.map(node => [node.Id, node]));
+  nodeData = Object.fromEntries(payload.nodos.map(node => [
+    node.Id, node.Id === "n-68c717da6d93" ? {...node, Label: "Hijos de Morgadanes"} : node,
+  ]));
   edgeData = payload.aristas;
   const [temporalResponse, rulesResponse, temporalModule, ritmoModule] = await Promise.all([
     fetch("datos/temporal/cronologia_borrador_04.json"),
@@ -366,8 +370,6 @@ function bindInteractions() {
     });
     node.addEventListener("mouseleave", () => {
       if (!selectedId && activeMode === "panorama") clearHighlight();
-      if (activeMode === "chain" && activeDoor) selectChain(activeDoor);
-      if (activeMode === "subnet" && activeSubnets.size) selectMultipleSubnets([...activeSubnets]);
     });
     node.addEventListener("click", () => selectNode(id));
     node.addEventListener("keydown", event => {
@@ -394,7 +396,7 @@ function bindInteractions() {
   document.querySelector("#theme-light").addEventListener("click", toggleTheme);
 
   svg.addEventListener("wheel", handleWheel, { passive: false });
-  svg.addEventListener("pointerdown", startPan);
+  svg.addEventListener("pointerdown", event => { if (event.pointerType !== "touch") startPan(event); });
   svg.addEventListener("pointermove", movePan);
   svg.addEventListener("pointerup", endPan);
   svg.addEventListener("pointercancel", cancelPan);
@@ -410,6 +412,7 @@ function bindInteractions() {
     item.textContent = text;
     tooltip.append(item);
   };
+  let touchTooltipTime = 0;
   const place = (x, y) => {
     const gap = 12;
     const rect = tooltip.getBoundingClientRect();
@@ -445,18 +448,33 @@ function bindInteractions() {
       if (description) line("tooltip-description", description);
     }
     tooltip.hidden = false;
+    tooltip.toggleAttribute("data-touch", event.pointerType === "touch");
+    if (event.pointerType === "touch") touchTooltipTime = performance.now();
     if (event.type === "focus") {
       const box = element.getBoundingClientRect();
       place(box.right, box.top);
     } else place(event.clientX, event.clientY);
   };
-  const hide = () => { tooltip.hidden = true; };
+  const hide = () => {
+    tooltip.hidden = true;
+    tooltip.removeAttribute("data-touch");
+  };
+  const touchTooltipOpen = () => !tooltip.hidden && tooltip.hasAttribute("data-touch");
+  bindMapTouch(display, hide, closeMobileMenus);
+  svg.addEventListener("pointermove", event => {
+    if (event.pointerType === "mouse" && touchTooltipOpen() &&
+        performance.now() - touchTooltipTime > 400) hide();
+  });
   for (const element of [...nodes, ...edges]) {
-    element.addEventListener("mouseenter", event => display(element, event));
-    element.addEventListener("mousemove", event => {
-      if (!tooltip.hidden) place(event.clientX, event.clientY);
+    element.addEventListener("mouseenter", event => {
+      if (!touchTooltipOpen()) display(element, event);
     });
-    element.addEventListener("mouseleave", hide);
+    element.addEventListener("mousemove", event => {
+      if (!tooltip.hidden && !touchTooltipOpen()) place(event.clientX, event.clientY);
+    });
+    element.addEventListener("mouseleave", () => {
+      if (!touchTooltipOpen()) hide();
+    });
   }
   for (const node of nodes) {
     node.addEventListener("focus", event => display(node, event));
@@ -476,6 +494,158 @@ function bindInteractions() {
   }
 }
 
+function bindMapTouch(displayTooltip, hideTooltip, closeMobileMenus) {
+  const pointers = new Map();
+  let gesture;
+  let hold;
+  let lastRelease;
+  const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const point = event => ({x: event.clientX, y: event.clientY});
+
+  function targetAt({x, y}) {
+    const target = document.elementFromPoint(x, y);
+    if (!svg.contains(target)) return null;
+    const node = target.closest(".node");
+    if (node) return node;
+    const label = target.closest(".label[data-id]");
+    if (label) return nodes.find(item => item.dataset.id === label.dataset.id);
+    const edge = target.closest(".edge");
+    if (edge) return edge;
+    let closest;
+    let limit = 11;
+    for (const item of nodes) {
+      const bounds = item.querySelector(".core")?.getBoundingClientRect();
+      if (!bounds?.width || item.classList.contains("temporal-hidden")) continue;
+      const offset = Math.hypot(x - bounds.x - bounds.width / 2, y - bounds.y - bounds.height / 2);
+      if (offset < limit) {
+        closest = item;
+        limit = offset;
+      }
+    }
+    if (closest) return closest;
+    limit = 7;
+    for (const path of edges) {
+      const bounds = path.getBoundingClientRect();
+      if (path.classList.contains("temporal-hidden") || !path.getClientRects().length ||
+        x < bounds.left - limit || x > bounds.right + limit ||
+        y < bounds.top - limit || y > bounds.bottom + limit) continue;
+      const matrix = path.getScreenCTM();
+      if (!matrix) continue;
+      const length = path.getTotalLength();
+      const steps = Math.max(1, Math.ceil(length * Math.hypot(matrix.a, matrix.b) / 6));
+      for (let i = 0; i <= steps; i++) {
+        const sample = path.getPointAtLength(i * length / steps).matrixTransform(matrix);
+        const offset = distance(sample, {x, y});
+        if (offset < limit) {
+          closest = path;
+          limit = offset;
+        }
+      }
+    }
+    return closest || svg;
+  }
+
+  function frame() {
+    const [a, b] = pointers.values();
+    if (!b) return {...a, span: 0};
+    return {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, span: Math.max(1, distance(a, b))};
+  }
+
+  function rebase() {
+    const origin = frame();
+    const matrix = svg.getScreenCTM();
+    if (!matrix) return;
+    gesture.origin = origin;
+    gesture.bounds = [...viewBox];
+    gesture.scale = Math.hypot(matrix.a, matrix.b);
+    gesture.anchor = new DOMPoint(origin.x, origin.y).matrixTransform(matrix.inverse());
+  }
+
+  svg.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "touch") return;
+    event.preventDefault();
+    if (!pointers.size) {
+      closeMobileMenus();
+      hideTooltip();
+      gesture = {moved: false, held: false};
+    } else {
+      gesture.moved = true;
+      clearTimeout(hold);
+      hideTooltip();
+    }
+    pointers.set(event.pointerId, point(event));
+    svg.setPointerCapture?.(event.pointerId);
+    rebase();
+    if (pointers.size === 1) {
+      hold = setTimeout(() => {
+        if (!gesture || gesture.moved) return;
+        const target = targetAt(gesture.origin);
+        if (!target || target === svg) return;
+        gesture.held = true;
+        displayTooltip(target, {pointerType: "touch", clientX: gesture.origin.x, clientY: gesture.origin.y});
+      }, 500);
+    }
+  });
+
+  svg.addEventListener("pointermove", event => {
+    if (!pointers.has(event.pointerId)) return;
+    pointers.set(event.pointerId, point(event));
+    if (!gesture.origin) return;
+    const {origin, bounds: [x, y, w, h], scale, anchor} = gesture;
+    const current = frame();
+    if (!gesture.moved && distance(origin, current) < 7) return;
+    clearTimeout(hold);
+    gesture.moved = true;
+    hideTooltip();
+    const next = origin.span ? Math.max(280, Math.min(zoomFitWidth(), w * origin.span / current.span)) : w;
+    const factor = next / w;
+    viewBox = [
+      anchor.x - (anchor.x - x + (current.x - origin.x) / scale) * factor,
+      anchor.y - (anchor.y - y + (current.y - origin.y) / scale) * factor,
+      next, h * factor,
+    ];
+    applyViewBox();
+  });
+
+  function finish(event, cancelled) {
+    if (!pointers.has(event.pointerId)) return;
+    clearTimeout(hold);
+    pointers.delete(event.pointerId);
+    if (pointers.size) {
+      gesture.moved = true;
+      rebase();
+      return;
+    }
+    const end = point(event);
+    lastRelease = {...end, at: performance.now()};
+    if (!cancelled && !gesture.moved && !gesture.held && gesture.origin && distance(gesture.origin, end) < 7) {
+      const target = targetAt(end);
+      if (target?.classList.contains("node")) selectNode(target.dataset.id);
+      else if (target?.classList.contains("edge")) displayTooltip(target, event);
+      else if (target) clearMapSelection();
+    }
+    if (cancelled) hideTooltip();
+    gesture = null;
+  }
+
+  svg.addEventListener("pointerup", event => finish(event, false));
+  svg.addEventListener("pointercancel", event => finish(event, true));
+  svg.addEventListener("lostpointercapture", event => finish(event, true));
+  svg.addEventListener("click", event => {
+
+    const recentTouch = lastRelease && performance.now() - lastRelease.at < 400 &&
+      distance(lastRelease, point(event)) < 18;
+    if (event.pointerType === "touch" || event.sourceCapabilities?.firesTouchEvents ||
+        (!event.pointerType && event.detail && recentTouch)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
+  svg.addEventListener("contextmenu", event => {
+    if (pointers.size) event.preventDefault();
+  });
+}
+
 function edgeColor(capa) {
   return ({
     access: "#73afe0", reference: "#a5b1c0", family: "#bc9ee8",
@@ -492,38 +662,66 @@ function installConsolidatedControls() {
   const wrapper = document.createElement("span");
   wrapper.id = "mode-control";
   wrapper.innerHTML = `
-    <label for="exploration-mode">Exploración</label>
-    <select id="exploration-mode">
-      <option value="panorama">Panorámica</option>
-      <option value="immediate">Relaciones inmediatas</option>
-      <option value="chain">Cadena de acceso</option>
-      <option value="subnet">Subredes y ámbitos</option>
-    </select>
-    <select id="door-root" aria-label="Puerta de entrada" hidden></select>
+    <div class="exploration-modes" role="group" aria-label="Exploración">
+      <button id="clear-exploration" type="button" data-exploration-choice="panorama" aria-pressed="true">Vista general</button>
+      <button type="button" data-exploration-choice="immediate" aria-pressed="false">Explorar un actor</button>
+      <button type="button" data-exploration-choice="chain" aria-pressed="false">Vías de acceso</button>
+      <button type="button" data-exploration-choice="subnet" aria-pressed="false">Ámbitos del campo</button>
+    </div>
+    <details class="exploration-disclosure" open>
+      <summary>Opciones</summary>
+      <div class="exploration-context">
+    <span id="actor-exploration-hint" role="status" hidden>Selecciona un elemento de la cartografía para explorar sus relaciones directas</span>
+    <div id="access-controls" hidden>
+      <select id="access-group" aria-label="Grupo de vías de acceso"></select>
+      <input id="access-case-filter" type="text" aria-label="Buscar dentro del grupo" placeholder="Buscar en el grupo" hidden>
+      <select id="door-root" aria-label="Caso de acceso" hidden></select>
+      <span id="access-search-empty" role="status" hidden>No se encontraron casos.</span>
+      <button id="return-access-group" type="button" hidden>Volver a los grupos</button>
+      <span id="access-summary" hidden></span>
+    </div>
     <details id="subnet-picker" hidden>
-      <summary>Subredes</summary>
+      <summary>Elegir ámbitos</summary>
       <div id="subnet-options"></div>
     </details>
     <span id="subnet-summary" hidden></span>
-    <label><input id="only-intersections" type="checkbox"> Solo intersecciones</label>
-    <label><input id="show-alternatives" type="checkbox"> Entradas alternativas</label>
-    <label><input id="show-terminal-options" type="checkbox"> Terminales opcionales</label>
-    <label><input id="show-references" type="checkbox"> Referencias y facilitaciones</label>
-    <label><input id="show-context" type="checkbox" checked> Contexto incidente</label>
-    <button id="clear-exploration" type="button">Panorámica</button>`;
+    <label hidden><input id="only-intersections" type="checkbox" aria-describedby="coincidence-help"> Mostrar solo coincidencias <small id="coincidence-help">Destaca los elementos que aparecen en todos los ámbitos seleccionados</small></label>
+    ${ACCESS_FILTERS.map(([id, , name, help, checked]) => `
+      <label hidden><input id="${id}" type="checkbox" aria-describedby="${id}-help" ${checked ? "checked" : ""}>
+      ${name} <small id="${id}-help">${help}</small></label>`).join("")}
+      </div>
+    </details>`;
   header.appendChild(wrapper);
-  const style = document.createElement("style");
-  style.textContent = `#mode-control{display:flex;align-items:center;gap:6px}#mode-control select{max-width:190px}`;
-  document.head.appendChild(style);
-  wrapper.querySelector("#exploration-mode").addEventListener("change", event => setExplorationMode(event.target.value));
-  wrapper.querySelector("#clear-exploration").addEventListener("click", resetExploration);
-  populateDoorRoot();
+  for (const button of wrapper.querySelectorAll("[data-exploration-choice]")) {
+    button.addEventListener("click", () => {
+      const choice = button.dataset.explorationChoice;
+      setExplorationMode(choice);
+      if (document.body.classList.contains("mobile-map")) {
+        wrapper.querySelector(".exploration-disclosure").open = choice !== "panorama";
+      }
+    });
+  }
   populateSubnetSelect();
   wrapper.querySelector("#only-intersections").addEventListener("change", () =>
     refreshActiveExploration()
   );
-  wrapper.querySelector("#door-root").addEventListener("change", event => selectChain(event.target.value));
-  for (const id of ["show-alternatives", "show-terminal-options", "show-references", "show-context"]) {
+  wrapper.querySelector("#access-group").addEventListener("change", event => {
+    document.querySelector("#access-case-filter").value = "";
+    activeAccessGroup = event.target.value;
+    activeDoor = null;
+    refreshActiveExploration();
+  });
+  wrapper.querySelector("#access-case-filter").addEventListener("input", renderAccessExploration);
+  wrapper.querySelector("#door-root").addEventListener("change", event => {
+    activeDoor = event.target.value || null;
+    refreshActiveExploration();
+  });
+  wrapper.querySelector("#return-access-group").addEventListener("click", () => {
+    activeDoor = null;
+    refreshActiveExploration();
+    wrapper.querySelector("#access-group").focus();
+  });
+  for (const [id] of ACCESS_FILTERS) {
     wrapper.querySelector(`#${id}`).addEventListener("change", () => refreshActiveExploration());
   }
 }
@@ -565,7 +763,7 @@ function installTemporalControls() {
       </div>
       <div class="temporal-popovers">
         <details id="temporal-day-detail" name="temporal-overlay">
-          <summary>Acontecimientos del día</summary>
+          <summary><span class="day-label-full">Acontecimientos del día</span><span class="day-label-compact" aria-hidden="true">Día</span></summary>
           <div class="temporal-overlay">
             <div id="temporal-events" aria-label="Acontecimientos de la fecha"></div>
           </div>
@@ -832,10 +1030,7 @@ function setTemporalMode(enabled) {
     [...element.classList].filter(name => name.startsWith("temporal-")).forEach(name => element.classList.remove(name));
     element.removeAttribute("data-temporal-state");
   });
-  if (activeMode === "chain" && activeDoor) selectChain(activeDoor);
-  else if (activeMode === "subnet" && activeSubnets.size) selectMultipleSubnets([...activeSubnets]);
-  else if (selectedId) illuminate(selectedId);
-  else clearHighlight();
+  refreshActiveExploration();
   if (selectedId && panel.classList.contains("open")) showPublicFicha(selectedId);
 }
 
@@ -911,7 +1106,6 @@ function applyTemporalProjection(date, animate = false) {
   activeTemporalEdgeIds = new Set(temporalEdgesById.keys());
   updateMapCountLabel(temporalProjection.nodos.length, temporalProjection.aristas.length);
   clearTemporalFlash();
-  populateDoorRoot();
 
   nodes.forEach(node => {
     const state = temporalNodesById.get(node.dataset.id);
@@ -959,10 +1153,7 @@ function applyTemporalProjection(date, animate = false) {
   } else if (selectedId && panel.classList.contains("open")) {
     showPublicFicha(selectedId);
   }
-  if (activeMode === "chain" && activeDoor) selectChain(activeDoor);
-  else if (activeMode === "subnet" && activeSubnets.size) selectMultipleSubnets([...activeSubnets]);
-  else if (selectedId) illuminate(selectedId);
-  else clearHighlight();
+  refreshActiveExploration();
   if (animate && previousDate && date > previousDate) flashTemporalEvents(temporalProjection);
 }
 
@@ -1193,179 +1384,385 @@ function flashTemporalEvents(projection) {
   temporalFlashTimers.add(timer);
 }
 
-function populateDoorRoot() {
-  const select = document.querySelector("#door-root");
-  const doors = consolidated.puertas_tabla || [];
-  const selectedBeforeRefresh = select.value;
-  const permitted = id => !temporalMode || activeTemporalNodeIds.has(id);
-  const map = new Map(doors.filter(row => permitted(row.Id_nodo)).map(row => [row.Id_nodo, row]));
-  Object.entries(consolidated.caminos || {}).forEach(([id, chain]) => {
-    if (chain.descendientes?.length && !map.has(id) && nodeData[id] && permitted(id)) {
-      map.set(id, {
-        Id_nodo: id,
-        Clase: "Mediador secundario",
-      });
-    }
+const ACCESS_GROUPS = [
+  ["opened", "Contactos directos que abrieron nuevas vías"],
+  ["direct", "Contactos directos sin nuevos accesos"],
+  ["facilitated", "Actores que facilitaron el acceso"],
+  ["attempted", "Intentos de contacto directo sin respuesta"],
+];
+
+const ACCESS_FILTERS = [
+  ["show-references", "referencias_y_facilitaciones_entrantes", "Recomendaciones y mediaciones",
+    "Añade recomendaciones y mediaciones documentadas vinculadas con la selección.", false],
+  ["show-alternatives", "entradas_alternativas_sin_expansion", "Otras vías de acceso",
+    "Añade vías alternativas sin recorrerlas más allá del enlace registrado.", false],
+  ["show-terminal-options", "terminales_opcionales", "Contactos y menciones sin continuidad",
+    "Añade contactos, intentos o menciones cuyo recorrido termina ahí.", false],
+  ["show-context", "contexto_incidente", "Relaciones de contexto",
+    "Añade relaciones familiares, institucionales u otras que sitúan la selección.", true],
+];
+
+const FACILITATION_EDGES = [
+  "r-94ae6a70a77b", "r-c93a7114254d", "r-e3988a54f3e6", "r-f24d9c1a3d16", "r-1c2996ef35c8",
+  "r-2d46c848c268", "r-331ca3231552", "r-2e74cef3fccf", "r-91ae5082ff67", "r-54e0d384b8cb", "r-d1b4a5dc6ab8",
+];
+const ACTIVITY_FACILITATIONS = ["r-1c2996ef35c8", "r-d1b4a5dc6ab8"];
+
+const CONTACT_WITHOUT_NEW_ROUTES = ["n-e4b5a228efb8", "n-645cae61ba03", "n-a61dd54ff647", "n-df001654577f", "n-df5a48b049bf", "n-9f5c538556da", "n-18761c25c962"];
+
+const FIELD_AREAS = [
+  ["envolvente-1", "Red de acceso A", []],
+  ["envolvente-3", "Red de acceso B", []],
+  ["envolvente-2", "Red personal", ["s-57ad9fd5916b", "s-87830f6ca374"]],
+  ["envolvente-4", "Centro Gallego", []],
+  ["envolvente-5", "Patronato da Cultura Galega", ["s-1a7ae0fedd0e", "n-d51bd6e412a5"]],
+  ["envolvente-6", "Otras colectividades", ["s-018e138c0e69", "n-f98fd7b00253"]],
+  ["envolvente-7", "Red institucional", []],
+  ["envolvente-9", "Archivos y museos", ["s-c6f82a036b2c", "s-b10ee6af3b4b"]],
+  ["envolvente-8", "Alimentación y comercio", ["s-b88c23556575"]],
+];
+
+function availableEdge(id) {
+  return !temporalMode || activeTemporalEdgeIds.has(id);
+}
+
+function realizedAccess(id) {
+  if (!temporalMode) return true;
+  const state = temporalEdgesById.get(id);
+  if (!state) return false;
+  if (state.visita || ["contacto", "encuentro", "entrevista", "mediacion"].includes(state.estado)) return true;
+  return state.estado === "contexto" && temporalData.acontecimientos.some(event => {
+    const exception = temporalRules.excepciones_evento[event.id_evento];
+    return event.id_arista === id && event.fecha_visual && event.fecha_visual <= temporalCurrentDate &&
+      !exception?.ocultar_temporal &&
+      ((exception?.categoria ?? temporalRules.categorias[event.tipo]) === "encuentro" ||
+        (ACTIVITY_FACILITATIONS.includes(id) && event.tipo === "participacion_o_vinculo_evento"));
   });
-  select.innerHTML = [...map.values()].sort((a, b) =>
-    (nodeData[a.Id_nodo]?.Label || a.Id_nodo).localeCompare(
-      nodeData[b.Id_nodo]?.Label || b.Id_nodo,
-      "es"
-    )
-  ).map(row =>
-    `<option value="${escapeHtml(row.Id_nodo)}">${escapeHtml(nodeData[row.Id_nodo]?.Label || row.Id_nodo)} · ${escapeHtml(row.Clase)}</option>`
-  ).join("");
-  if ([...select.options].some(option => option.value === selectedBeforeRefresh)) {
-    select.value = selectedBeforeRefresh;
+}
+
+function accessGroups() {
+  const groups = new Map(ACCESS_GROUPS.map(([key]) => [key, new Map()]));
+  const add = (key, id, evidence) => groups.get(key).set(id, evidence);
+  const byEdge = new Map(consolidated.aristas.map(edge => [edge.Id_arista, edge]));
+  for (const {Id_nodo: id, Id_arista: entry, Clase: kind} of consolidated.puertas_tabla) {
+    if (!availableEdge(entry)) continue;
+    const state = temporalEdgesById.get(entry)?.estado;
+
+    if (entry === "r-3aa45c66f1e0") continue;
+    if (id === "n-68c717da6d93") {
+
+      if (!temporalMode || temporalEdgesById.get(entry)?.gestion === "reenvio") add("direct", id, [entry]);
+      continue;
+    }
+    const directOnly = CONTACT_WITHOUT_NEW_ROUTES.includes(id);
+    if (kind === "Intento o gestión no concretada" && !directOnly) {
+      if (temporalMode && realizedAccess(entry)) add("direct", id, [entry]);
+      else if (!temporalMode || state === "intento" || temporalEdgesById.get(entry)?.seguimiento) add("attempted", id, [entry]);
+      continue;
+    }
+    if (!realizedAccess(entry)) {
+      if (state === "intento") add("attempted", id, [entry]);
+      continue;
+    }
+    const outgoing = !directOnly && kind === "Contacto directo con derivaciones"
+      ? (consolidated.caminos[id]?.aristas_descendientes || []).filter(edgeId => {
+          const edge = byEdge.get(edgeId);
+          return edge.Source === id && edge.Capa === "access" && realizedAccess(edgeId);
+        })
+      : [];
+    add(outgoing.length ? "opened" : "direct", id, [entry, ...outgoing]);
   }
+  const facilitators = groups.get("facilitated");
+  for (const id of FACILITATION_EDGES.filter(realizedAccess)) {
+    const {Source: actor} = byEdge.get(id);
+    if (!facilitators.has(actor)) facilitators.set(actor, []);
+    facilitators.get(actor).push(id);
+  }
+  return groups;
+}
+
+function updateSelectOptions(select, options) {
+  const markup = options.map(([value, label]) =>
+    `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`).join("");
+  if (select.dataset.options !== markup) {
+    select.innerHTML = markup;
+    select.dataset.options = markup;
+  }
+}
+
+function renderAccessExploration() {
+  const groups = accessGroups();
+  const matchingGroup = activeDoor && [...groups].find(([, cases]) => cases.has(activeDoor))?.[0];
+  const search = document.querySelector("#access-case-filter");
+  if (matchingGroup && matchingGroup !== activeAccessGroup) {
+    activeAccessGroup = matchingGroup;
+    search.value = "";
+  }
+  const group = document.querySelector("#access-group");
+  updateSelectOptions(group, [["", "Selecciona un grupo"], ...ACCESS_GROUPS.map(([id, name]) =>
+    [id, `${name} (${groups.get(id).size})`])]);
+  group.value = activeAccessGroup;
+  const root = document.querySelector("#door-root");
+  const cases = groups.get(activeAccessGroup);
+  const outsideGroup = activeDoor && !matchingGroup;
+  root.hidden = !cases || Boolean(outsideGroup);
+  search.hidden = root.hidden || cases.size <= 12;
+  const searchEmpty = document.querySelector("#access-search-empty");
+  searchEmpty.hidden = true;
+  document.querySelector("#return-access-group").hidden = !outsideGroup;
+  const summary = document.querySelector("#access-summary");
+  summary.hidden = true;
+  if (outsideGroup) {
+    summary.hidden = false;
+    summary.textContent = temporalMode && !activeTemporalNodeIds.has(activeDoor)
+      ? "Este caso aún no aparece en la fecha activa."
+      : "Cadena individual consultada desde la ficha.";
+  }
+  if (!root.hidden) {
+    const normalize = name => name.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("es");
+    const query = search.hidden ? "" : normalize(search.value.trim());
+    const matches = [...cases.keys()].map(id => [id, nodeData[id].Label])
+      .filter(([, name]) => normalize(name).includes(query))
+      .sort(([, a], [, b]) => a.localeCompare(b, "es"));
+    searchEmpty.hidden = !query || Boolean(matches.length);
+    if (activeDoor && !matches.some(([id]) => id === activeDoor)) matches.unshift([activeDoor, nodeData[activeDoor].Label]);
+    updateSelectOptions(root, [["", "Explorar todo el grupo"], ...matches]);
+    root.value = activeDoor || "";
+  }
+  if (activeDoor) {
+    selectChain(activeDoor);
+    return;
+  }
+  if (!cases?.size) applyAccessFilters([], new Set(), new Set());
+  if (!cases) return;
+  if (!cases.size) {
+    summary.hidden = false;
+    summary.textContent = temporalMode ? "No hay casos en este grupo en la fecha activa." : "No hay casos en este grupo.";
+    return;
+  }
+  const members = new Set(cases.keys());
+  const evidence = new Set([...cases.values()].flat());
+  applyAccessFilters([...members], members, evidence);
+  const related = new Set();
+  for (const edge of consolidated.aristas) {
+    if (!evidence.has(edge.Id_arista)) continue;
+    related.add(edge.Source);
+    related.add(edge.Target);
+  }
+  illuminateSet(new Set([...members, ...related]), evidence, members);
+  summary.hidden = false;
+  summary.textContent = "Los casos del grupo se destacan; los extremos vinculados aparecen como contexto.";
+}
+
+function areaDisplayName(area) {
+  return area.Id_subred === "s-dd7b92c978e2" ? "Hijos de Morgadanes" : area.Nombre;
 }
 
 function populateSubnetSelect() {
   const options = document.querySelector("#subnet-options");
-  if (!options) return;
-  const presentationNames = {
-    academia: "Red institucional",
-    documentacion: "Archivos y museos",
-  };
-  options.innerHTML = consolidated.catalogo_subredes.map(row => {
-    const name = presentationNames[row.Id_subred] || row.Nombre;
-    return `<label><input type="checkbox" class="subnet-check" value="${escapeHtml(row.Id_subred)}"> ${escapeHtml(name)} · ${escapeHtml(row.Ambito)}</label>`;
-  }).join("");
-  options.querySelectorAll(".subnet-check").forEach(input =>
-    input.addEventListener("change", () => {
-      const selected = [...options.querySelectorAll(".subnet-check:checked")].map(box => box.value);
-      selectMultipleSubnets(selected);
-    })
-  );
+  const names = new Map(consolidated.catalogo_subredes.map(area => [area.Id_subred, areaDisplayName(area)]));
+  for (const [id, label, subgroups] of FIELD_AREAS) {
+    const row = document.createElement("div");
+    const entry = document.createElement("label");
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.className = "subnet-check";
+    check.value = id;
+    entry.append(check, ` ${label}`);
+    row.append(entry);
+    check.addEventListener("change", () => {
+      if (check.checked) activeSubnets.add(id);
+      else {
+        activeSubnets.delete(id);
+        areaDetails.delete(id);
+      }
+      refreshActiveExploration();
+    });
+    if (subgroups.length) {
+      const select = document.createElement("select");
+      select.className = "area-detail";
+      select.dataset.area = id;
+      select.hidden = true;
+      select.setAttribute("aria-label", `Agrupación dentro de ${label}`);
+      updateSelectOptions(select, [["", "Todo el ámbito"], ...subgroups.map(key => [key, names.get(key)])]);
+      select.addEventListener("change", () => {
+        if (select.value) areaDetails.set(id, select.value);
+        else areaDetails.delete(id);
+        refreshActiveExploration();
+      });
+      row.append(select);
+    }
+    options.append(row);
+  }
+}
+
+function areaMembers(id, particular) {
+  const envelope = consolidated.envolventes_semanticas.find(area => area.Id_envolvente === id);
+  const members = envelope.Actores_semanticos;
+  if (!particular) return members;
+  const subgroup = new Set(consolidated.adscripciones_tabla
+    .filter(row => row.Id_subred === particular).map(row => row.Id_nodo));
+  return members.filter(actor => subgroup.has(actor));
+}
+
+function renderFieldAreas() {
+  const summaryLabel = document.querySelector("#subnet-picker summary");
+  summaryLabel.textContent = activeSubnets.size ? `Ámbitos seleccionados (${activeSubnets.size})` : "Elegir ámbitos";
+  const coincidence = document.querySelector("#only-intersections");
+  coincidence.closest("label").hidden = activeMode !== "subnet" || activeSubnets.size < 2;
+  if (activeSubnets.size < 2) coincidence.checked = false;
+  for (const check of document.querySelectorAll(".subnet-check")) check.checked = activeSubnets.has(check.value);
+  for (const select of document.querySelectorAll(".area-detail")) {
+    select.hidden = !activeSubnets.has(select.dataset.area);
+    select.value = areaDetails.get(select.dataset.area) || "";
+  }
+  if (activeMode !== "subnet" || !activeSubnets.size) {
+    renderSubnetMembershipRings(new Map());
+    document.querySelector("#subnet-summary").hidden = true;
+    return;
+  }
+  const memberships = new Map();
+  const selectedAreas = new Map([...activeSubnets].map(id => [id,
+    new Set(areaMembers(id, areaDetails.get(id)).filter(actor => !temporalMode || activeTemporalNodeIds.has(actor)))]));
+  for (const [id, members] of selectedAreas) {
+    for (const actor of members) {
+      if (!memberships.has(actor)) memberships.set(actor, new Set());
+      memberships.get(actor).add(id);
+    }
+  }
+  const common = [...memberships].filter(([, areas]) => areas.size === selectedAreas.size).map(([id]) => id);
+  const visible = new Set(coincidence.checked ? common : memberships.keys());
+  const edges = consolidated.aristas.filter(edge => availableEdge(edge.Id_arista) &&
+    (coincidence.checked
+      ? visible.has(edge.Source) && visible.has(edge.Target)
+      : [...selectedAreas.values()].some(members => members.has(edge.Source) && members.has(edge.Target))));
+  renderSubnetMembershipRings(new Map([...memberships].filter(([id]) => visible.has(id))));
+  const summary = document.querySelector("#subnet-summary");
+  const counts = FIELD_AREAS.filter(([id]) => selectedAreas.has(id)).map(([id, name]) =>
+    `${name}: ${selectedAreas.get(id).size}`);
+  summary.hidden = false;
+  summary.textContent = counts.join(" · ") + (selectedAreas.size > 1
+    ? (common.length ? ` · Coincidencias: ${common.length}` : " · No hay coincidencias entre los ámbitos seleccionados")
+    : "");
+  illuminateSet(visible, new Set(edges.map(edge => edge.Id_arista)));
+}
+
+function updateExplorationButtons() {
+  for (const button of document.querySelectorAll("[data-exploration-choice]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.explorationChoice === activeMode));
+  }
 }
 
 function setExplorationMode(mode) {
+  if (mode === "panorama") {
+    resetExploration();
+    return;
+  }
   activeMode = mode;
-  document.querySelector("#door-root").hidden = mode !== "chain";
+  updateExplorationButtons();
+  document.querySelector("#access-controls").hidden = mode !== "chain";
   document.querySelector("#subnet-picker").hidden = mode !== "subnet";
-  document.querySelector("#subnet-summary").hidden = mode !== "subnet";
-  if (mode === "panorama") resetExploration();
-  if (mode === "chain") {
-    const root = document.querySelector("#door-root").value;
-    if (root) selectChain(root);
-  }
-  if (mode === "subnet") {
-    const selected = [...document.querySelectorAll(".subnet-check:checked")].map(option => option.value);
-    if (selected.length) selectMultipleSubnets(selected);
-    else if (activeSubnets.size) selectMultipleSubnets([...activeSubnets]);
-  }
-  if (mode === "immediate" && selectedId) {
-    clearHighlight();
-    illuminate(selectedId);
-  }
+  refreshActiveExploration();
 }
 
 function resetExploration() {
   activeMode = "panorama";
   activeDoor = null;
+  activeAccessGroup = "";
+  document.querySelector("#access-case-filter").value = "";
+  areaDetails.clear();
   activeSubnets = new Set();
-  document.querySelector("#exploration-mode").value = "panorama";
-  document.querySelector("#door-root").hidden = true;
+  updateExplorationButtons();
+  document.querySelector("#access-controls").hidden = true;
   document.querySelector("#subnet-picker").hidden = true;
   document.querySelector("#subnet-summary").hidden = true;
-  renderSubnetMembershipRings(new Map());
-  clearHighlight();
+  clearMapSelection();
 }
 
 function selectChain(rootId) {
-  activeMode = "chain";
-  activeDoor = rootId;
-  const chain = consolidated.caminos[rootId];
-  if (!chain) return;
-  const keep = new Set([rootId, "investigator", ...chain.descendientes, ...chain.antecedentes]);
-  const aristaIds = new Set([...(chain.aristas_descendientes || []), ...(chain.aristas_antecedentes || [])]);
-  const alternatives = document.querySelector("#show-alternatives")?.checked;
-  const terminals = document.querySelector("#show-terminal-options")?.checked;
-  const references = document.querySelector("#show-references")?.checked;
-  const context = document.querySelector("#show-context")?.checked;
-  if (alternatives) (chain.entradas_alternativas_sin_expansion || []).forEach(id => aristaIds.add(id));
-  if (terminals) (chain.terminales_opcionales || []).forEach(id => aristaIds.add(id));
-  if (references) (chain.referencias_y_facilitaciones_entrantes || []).forEach(id => aristaIds.add(id));
-  if (context) (chain.contexto_incidente || []).forEach(id => aristaIds.add(id));
-  if (rootId === "n-3502fd41cf33" && context) {
-    ["r-3b3fc83e0d02", "r-276cd87aa762", "r-a16358b7a8d9", "r-88511e4df88f"].forEach(id => aristaIds.add(id));
+  if (temporalMode && !activeTemporalNodeIds.has(rootId)) {
+    applyAccessFilters([], new Set(), new Set());
+    return;
   }
-  if (rootId === "n-3502fd41cf33" && context) {
-    ["n-3502fd41cf33", "n-d38d37df04cc", "n-2dd7a1703b0c", "n-664f1c08e1ac"].forEach(id => keep.add(id));
-  }
-  if (rootId === "n-2aff5ed24bb2" && context) {
-    ["n-2aff5ed24bb2", "n-4a7d494aba89", "n-1bd41636748a", "n-9891397e947a", "n-3b9c1b195ca3", "n-7fc7f646458f"].forEach(id => keep.add(id));
-  }
-  for (const idArista of aristaIds) {
-    const edge = consolidated.aristas.find(e => e.Id_arista === idArista);
-    if (edge) { keep.add(edge.Source); keep.add(edge.Target); }
-  }
-  illuminateSet(keep, [...aristaIds]);
-}
-
-function selectSubnet(subnetId) {
-  activeMode = "subnet";
-  activeSubnets = new Set([subnetId]);
-  const view = consolidated.vistas_subredes[subnetId];
-  if (!view) return;
-  illuminateSet(new Set(view.nodos), view.aristas);
-}
-
-function selectMultipleSubnets(subnetIds) {
-  activeMode = "subnet";
-  activeSubnets = new Set(subnetIds);
-  const nodeIds = new Set();
+  const chain = consolidated.caminos[rootId] || {};
+  const keep = new Set([rootId]);
   const aristaIds = new Set();
-  const memberships = new Map();
-  const views = subnetIds.map(subnetId => consolidated.vistas_subredes[subnetId]).filter(Boolean);
-  views.forEach((view, index) => {
-    const subnetId = subnetIds[index];
-    const visibleNodes = view.nodos.filter(id => !temporalMode || activeTemporalNodeIds.has(id));
-    const visibleEdges = view.aristas.filter(id => !temporalMode || activeTemporalEdgeIds.has(id));
-    visibleNodes.forEach(id => nodeIds.add(id));
-    visibleEdges.forEach(id => aristaIds.add(id));
-    visibleNodes.forEach(id => {
-      if (!memberships.has(id)) memberships.set(id, new Set());
-      memberships.get(id).add(subnetId);
-    });
-  });
-  const counts = subnetIds.map(subnetId => {
-    const view = consolidated.vistas_subredes[subnetId];
-    const count = (view?.nodos || []).filter(id => !temporalMode || activeTemporalNodeIds.has(id)).length;
-    return { id: subnetId, count };
-  });
-  const intersection = subnetIds.length
-    ? [...nodeIds].filter(id => subnetIds.every(subnetId =>
-        consolidated.vistas_subredes[subnetId]?.nodos?.includes(id)
-      ))
-    : [];
-  const onlyIntersections = document.querySelector("#only-intersections")?.checked;
-  if (onlyIntersections) {
-    nodeIds.clear();
-    intersection.forEach(id => nodeIds.add(id));
-    aristaIds.clear();
-    consolidated.aristas.forEach(edge => {
-      if ((!temporalMode || activeTemporalEdgeIds.has(edge.Id_arista))
-        && intersection.includes(edge.Source) && intersection.includes(edge.Target)) {
-        aristaIds.add(edge.Id_arista);
+  if (temporalMode) {
+    for (const [path, from, to] of [
+      [chain.aristas_descendientes, "Source", "Target"],
+      [chain.aristas_antecedentes, "Target", "Source"],
+    ]) {
+      const candidates = new Set((path || []).filter(availableEdge));
+      const reached = new Set([rootId]);
+      for (const actor of reached) {
+        for (const edge of consolidated.aristas) {
+          if (!candidates.has(edge.Id_arista) || edge[from] !== actor) continue;
+          aristaIds.add(edge.Id_arista);
+          reached.add(edge[to]);
+          keep.add(edge[to]);
+        }
       }
-    });
+    }
+  } else {
+    ["investigator", ...(chain.descendientes || []), ...(chain.antecedentes || [])].forEach(id => keep.add(id));
+    [...(chain.aristas_descendientes || []), ...(chain.aristas_antecedentes || [])].forEach(id => aristaIds.add(id));
   }
-  renderSubnetMembershipRings(memberships);
-  const summary = document.querySelector("#subnet-summary");
-  const names = subnetIds.map(id => consolidated.catalogo_subredes.find(row => row.Id_subred === id)?.Nombre || id);
-  if (summary) {
-    summary.hidden = false;
-    summary.innerHTML = `<strong>${escapeHtml(names.join(" + "))}</strong><br>` +
-      counts.map(c => `${escapeHtml(consolidated.catalogo_subredes.find(row => row.Id_subred === c.id)?.Nombre || c.id)}: ${c.count}`).join(" · ") +
-      `<br>Total distintos: ${nodeIds.size} · Compartidos: ${intersection.length}${intersection.length ? " (" + intersection.map(id => escapeHtml(nodeData[id]?.Label || id)).join(", ") + ")" : ""}`;
+  const entry = consolidated.puertas_tabla.find(row => row.Id_nodo === rootId)?.Id_arista;
+  if (entry && availableEdge(entry)) aristaIds.add(entry);
+  for (const edge of consolidated.aristas) {
+    if (aristaIds.has(edge.Id_arista)) {
+      keep.add(edge.Source);
+      keep.add(edge.Target);
+    }
   }
-  illuminateSet(nodeIds, [...aristaIds]);
+  applyAccessFilters([rootId], keep, aristaIds);
+  for (const edge of consolidated.aristas) {
+    if (aristaIds.has(edge.Id_arista)) {
+      keep.add(edge.Source);
+      keep.add(edge.Target);
+    }
+  }
+  illuminateSet(keep, aristaIds);
+}
+
+function applyAccessFilters(roots, connected, highlighted) {
+  const ownership = new Set(highlighted);
+  const incident = new Set(consolidated.aristas.filter(edge => availableEdge(edge.Id_arista) &&
+    (connected.has(edge.Source) || connected.has(edge.Target))).map(edge => edge.Id_arista));
+  for (const [control, field] of ACCESS_FILTERS) {
+    const ids = new Set(roots.flatMap(root => consolidated.caminos[root]?.[field] || []));
+    if (field === "contexto_incidente" && roots.includes("n-3502fd41cf33")) {
+      for (const id of ["r-3b3fc83e0d02", "r-276cd87aa762", "r-a16358b7a8d9", "r-88511e4df88f"]) {
+        if (availableEdge(id)) {
+          ids.add(id);
+          incident.add(id);
+        }
+      }
+    }
+    const available = [...ids].filter(id => incident.has(id) && !ownership.has(id));
+    const input = document.getElementById(control);
+    input.closest("label").hidden = !available.length;
+    for (const id of available) {
+      ownership.add(id);
+      if (input.checked) highlighted.add(id);
+    }
+  }
+  const filters = document.querySelector(".presentation-filters");
+  if (filters) {
+    filters.hidden = !filters.querySelector("label:not([hidden])");
+    if (filters.hidden) filters.open = false;
+  }
 }
 
 function refreshActiveExploration() {
-  if (activeMode === "chain" && activeDoor) selectChain(activeDoor);
-  if (activeMode === "subnet" && activeSubnets.size) selectMultipleSubnets([...activeSubnets]);
+  document.querySelector("#actor-exploration-hint").hidden = activeMode !== "immediate" || Boolean(selectedId);
+  clearHighlight();
+  renderFieldAreas();
+  if (activeMode === "chain") renderAccessExploration();
+  else {
+    applyAccessFilters([], new Set(), new Set());
+    if (selectedId && (activeMode === "panorama" || activeMode === "immediate")) illuminate(selectedId);
+  }
 }
 
 function renderSubnetMembershipRings(memberships) {
@@ -1398,13 +1795,15 @@ function renderSubnetMembershipRings(memberships) {
   });
 }
 
-function illuminateSet(nodeIds, aristaIds) {
+function illuminateSet(nodeIds, aristaIds, primary = nodeIds) {
+  const primarySet = new Set(primary);
   const idSet = new Set([...nodeIds].filter(id => !temporalMode || activeTemporalNodeIds.has(id)));
   const edgeSet = new Set([...aristaIds].filter(id => !temporalMode || activeTemporalEdgeIds.has(id)));
   nodes.forEach(node => {
     const selected = idSet.has(node.dataset.id);
     node.classList.toggle("selection-external", !selected);
-    node.classList.toggle("selection-selected", selected);
+    node.classList.toggle("selection-selected", selected && primarySet.has(node.dataset.id));
+    node.classList.toggle("selection-related", selected && !primarySet.has(node.dataset.id));
     if (node.dataset.id === "investigator") {
       node.classList.toggle("selection-external", activeMode === "subnet");
       node.classList.toggle("investigator-context", activeMode === "subnet");
@@ -1413,7 +1812,8 @@ function illuminateSet(nodeIds, aristaIds) {
   labels.forEach(label => {
     const selected = idSet.has(label.dataset.id);
     label.classList.toggle("selection-external", !selected);
-    label.classList.toggle("selection-selected", selected);
+    label.classList.toggle("selection-selected", selected && primarySet.has(label.dataset.id));
+    label.classList.toggle("selection-related", selected && !primarySet.has(label.dataset.id));
   });
   edges.forEach(edge => {
     const arista = edge.dataset.arista;
@@ -1452,8 +1852,8 @@ function illuminate(id) {
 
 function clearHighlight() {
   nodes.concat(labels, edges).forEach(element => element.classList.remove("dim", "lit"));
-  nodes.forEach(node => node.classList.remove("selection-external", "selection-selected", "investigator-context"));
-  labels.forEach(label => label.classList.remove("selection-external", "selection-selected"));
+  nodes.forEach(node => node.classList.remove("selection-external", "selection-selected", "selection-related", "investigator-context"));
+  labels.forEach(label => label.classList.remove("selection-external", "selection-selected", "selection-related"));
   edges.forEach(edge => edge.classList.remove("selection-context", "selection-lit"));
   labels.forEach(label =>
     label.classList.toggle("hide", !allLabels && label.dataset.default === "0")
@@ -1463,30 +1863,24 @@ function clearHighlight() {
 function fichaActions(id) {
   const actionRow = document.createElement("div");
   const immediate = document.createElement("button");
-  immediate.textContent = "Relaciones inmediatas";
-  immediate.addEventListener("click", () => {
-    setExplorationMode("immediate");
-    illuminate(id);
-  });
+  immediate.textContent = "Explorar un actor";
+  immediate.addEventListener("click", () => setExplorationMode("immediate"));
   const chainAction = document.createElement("button");
   chainAction.textContent = "Cadena completa";
   chainAction.addEventListener("click", () => {
+    activeDoor = id;
     setExplorationMode("chain");
-    document.querySelector("#door-root").value = id;
-    selectChain(id);
   });
   actionRow.appendChild(immediate);
   if (consolidated.caminos[id]) actionRow.appendChild(chainAction);
-  const memberships = consolidated.adscripciones_tabla.filter(row => row.Id_nodo === id);
-  if (memberships.length) {
-    const subnets = [...new Set(memberships.map(row => row.Id_subred))];
+  const areas = FIELD_AREAS.filter(([area]) => areaMembers(area).includes(id)).map(([area]) => area);
+  if (areas.length) {
     const subnetAction = document.createElement("button");
-    subnetAction.textContent = `Subredes (${subnets.length})`;
+    subnetAction.textContent = `Ámbitos (${areas.length})`;
     subnetAction.addEventListener("click", () => {
+      activeSubnets = new Set(areas);
+      areaDetails.clear();
       setExplorationMode("subnet");
-      const box = document.querySelector(`.subnet-check[value="${subnets[0]}"]`);
-      if (box) box.checked = true;
-      selectMultipleSubnets(subnets);
     });
     actionRow.appendChild(subnetAction);
   }
@@ -1509,17 +1903,11 @@ function showPublicFicha(id) {
 function selectNode(id) {
   document.querySelector("#edge-tooltip")?.setAttribute("hidden", "");
   if (temporalMode && !activeTemporalNodeIds.has(id)) return;
-  if (selectedId && selectedId !== id) {
-    closeDetail();
-    resetExploration();
-  } else if (activeMode === "panorama") clearHighlight();
+  if (selectedId && selectedId !== id) closeDetail();
   selectedId = id;
   localStorage.setItem("cartografia-publica-selection", id);
   detail.scrollTop = 0;
-  if (activeMode === "chain" && activeDoor) selectChain(activeDoor);
-  else if (activeMode === "subnet" && activeSubnets.size) selectMultipleSubnets([...activeSubnets]);
-  else if (activeMode === "immediate") illuminate(id);
-  else illuminate(id);
+  refreshActiveExploration();
   const node = nodeData[id];
   if (!node) return;
   panel.classList.add("open");
@@ -1533,8 +1921,12 @@ function closeDetail(restoreFocus = false) {
   document.body.classList.remove("detail-open");
   document.querySelectorAll("#info details[open], #subnet-picker[open], .presentation-filters[open]")
     .forEach(control => { control.open = false; });
+  if (wasOpen) closeMobileMenus();
   if (restoreFocus && wasOpen && selectedId) {
     nodes.find(node => node.dataset.id === selectedId)?.focus({ preventScroll: true });
+    if (document.body.classList.contains("mobile-map")) {
+      document.querySelector("#edge-tooltip")?.setAttribute("hidden", "");
+    }
   }
 }
 
@@ -1543,13 +1935,10 @@ function clearMapSelection() {
   closeDetail();
   selectedId = null;
   localStorage.removeItem("cartografia-publica-selection");
-  document.querySelectorAll(".subnet-check:checked").forEach(box => { box.checked = false; });
-  document.querySelector("#only-intersections").checked = false;
-  resetExploration();
+  refreshActiveExploration();
 }
 
 function resetView() {
-  clearMapSelection();
   fitFullView();
 }
 
@@ -1716,11 +2105,11 @@ function traceEffectivePaths(targetId) {
     (consolidated.semantica_tabla || []).map(row => [row.Id_arista, row])
   );
   const effective = consolidated.aristas.filter(edge => {
-    if (temporalMode && !activeTemporalEdgeIds.has(edge.Id_arista)) return false;
     const semantic = semanticByEdge.get(edge.Id_arista);
-    return edge.Source === "investigator"
+    const traversable = edge.Source === "investigator"
       ? semantic?.Expandir === "1" || edge.Capa === "access"
       : semantic?.Expandir === "1";
+    return traversable && realizedAccess(edge.Id_arista);
   });
   const predecessors = new Map();
   effective.forEach(edge => {
@@ -1846,6 +2235,151 @@ function installCartographyDocumentation(content) {
   return opener;
 }
 
+const MOBILE_MAP_QUERY = "(max-width: 950px), (pointer: coarse) and (max-width: 1366px)";
+const MOBILE_MENU_SELECTOR = ".map-tools-disclosure, .exploration-disclosure, #mobile-calendar, #temporal-day-detail";
+
+function closeMobileMenus(except) {
+  if (!document.body.classList.contains("mobile-map")) return false;
+  let closed = false;
+  for (const menu of document.querySelectorAll(MOBILE_MENU_SELECTOR)) {
+    if (menu.open && !menu.contains(except)) {
+      menu.open = false;
+      closed = true;
+    }
+  }
+  return closed;
+}
+
+function installMobileLayout(header, primary, tools, explorer, mapTools) {
+  const mq = window.matchMedia(MOBILE_MAP_QUERY);
+  const title = primary.querySelector("strong");
+  const heading = title.parentElement;
+  const exploration = explorer.querySelector(".exploration-disclosure");
+  const navigationBar = document.createElement("div");
+  navigationBar.className = "mobile-map-bar";
+  navigationBar.hidden = true;
+  navigationBar.innerHTML = `
+    <button id="open-mobile-menu" type="button" aria-label="Abrir menú de la cartografía" aria-haspopup="dialog" aria-controls="mobile-map-menu">☰</button>
+    <div class="mobile-title"></div>
+    <div class="mobile-map-quick" role="group" aria-label="Encuadre del mapa">
+      <button type="button" data-map-command="zoom-minus" aria-label="Alejar">−</button>
+      <button type="button" data-map-command="zoom-plus" aria-label="Acercar">+</button>
+      <button type="button" data-map-command="fit">Encajar</button>
+    </div>
+    <div class="mobile-rotation" hidden>
+      <span>Para una mejor visualización de la cartografía, gira tu dispositivo</span>
+      <button type="button" aria-label="Descartar aviso de orientación">×</button>
+    </div>`;
+  header.prepend(navigationBar);
+
+  const menu = document.createElement("dialog");
+  menu.id = "mobile-map-menu";
+  menu.setAttribute("aria-label", "Menú de la cartografía");
+  menu.innerHTML = `
+    <div class="mobile-menu-top"><h2>Menú de la cartografía</h2><button type="button">Cerrar</button></div>
+    <div class="mobile-menu-content"></div>`;
+  document.body.append(menu);
+  const menuContent = menu.querySelector(".mobile-menu-content");
+  const opener = navigationBar.querySelector("#open-mobile-menu");
+  const closer = menu.querySelector(".mobile-menu-top button");
+  const rotation = navigationBar.querySelector(".mobile-rotation");
+  rotation.hidden = sessionStorage.getItem("cartografia-rotation-dismissed") === "1";
+  rotation.querySelector("button").addEventListener("click", () => {
+    sessionStorage.setItem("cartografia-rotation-dismissed", "1");
+    rotation.hidden = true;
+  });
+  opener.addEventListener("click", () => {
+    menu.showModal();
+    closer.focus({preventScroll: true});
+  });
+  closer.addEventListener("click", () => menu.close());
+  menu.addEventListener("click", event => {
+    if (event.target !== menu) return;
+    const rect = menu.getBoundingClientRect();
+    if (event.clientX > rect.right || event.clientX < rect.left ||
+        event.clientY > rect.bottom || event.clientY < rect.top) menu.close();
+  });
+  menu.addEventListener("keydown", event => { if (event.key === "Escape") event.stopPropagation(); });
+  menu.addEventListener("close", () => { if (!navigationBar.hidden) opener.focus({preventScroll: true}); });
+  for (const button of navigationBar.querySelectorAll("[data-map-command]")) {
+    button.addEventListener("click", () => document.getElementById(button.dataset.mapCommand).click());
+  }
+
+  const dock = document.querySelector("#temporal-controls");
+  const navigation = dock.querySelector(".temporal-control-row");
+  const events = dock.querySelector(".temporal-popovers");
+  const footer = dock.querySelector(".temporal-footer");
+  const navigationOrder = [...navigation.children];
+  const eventsOrder = [...events.children];
+  const footerOrder = [...footer.children];
+  const compact = document.createElement("details");
+  compact.id = "mobile-calendar";
+  compact.hidden = true;
+  compact.innerHTML = '<summary>Calendario</summary><div class="temporal-overlay mobile-calendar-controls"></div>';
+  events.append(compact);
+  const calendar = compact.querySelector("div");
+  const timeBar = document.createElement("div");
+  timeBar.className = "mobile-time-bar";
+  timeBar.hidden = true;
+  timeBar.innerHTML = '<button type="button" id="mobile-time-toggle" aria-expanded="false">Mostrar controles</button>';
+  dock.prepend(timeBar);
+  const timeToggle = timeBar.querySelector("button");
+  const date = dock.querySelector("#temporal-date");
+  const rhythmControls = dock.querySelector(".ritmos-controls");
+  const setTimeExpanded = expanded => {
+    dock.classList.toggle("temporal-condensed", !expanded);
+    timeToggle.setAttribute("aria-expanded", String(expanded));
+    timeToggle.textContent = expanded ? "Recoger controles" : "Mostrar controles";
+    if (!expanded) {
+      compact.open = false;
+      dock.querySelector("#temporal-day-detail").open = false;
+    }
+  };
+  timeToggle.addEventListener("click", () => setTimeExpanded(timeToggle.getAttribute("aria-expanded") !== "true"));
+  const arrange = () => {
+    const mobile = mq.matches;
+    document.body.classList.toggle("mobile-map", mobile);
+    navigationBar.hidden = !mobile;
+    timeBar.hidden = !mobile;
+    mapTools.open = !mobile;
+    exploration.open = !mobile;
+    compact.hidden = !mobile;
+    compact.open = false;
+    navigation.append(...navigationOrder);
+    events.append(...eventsOrder);
+    footer.append(...footerOrder);
+    if (mobile) {
+      navigationBar.querySelector(".mobile-title").append(title);
+      menuContent.append(primary, tools, explorer);
+      timeBar.prepend(date);
+      setTimeExpanded(false);
+      const primaryTime = new Set(["temporal-prev-day", "temporal-play", "temporal-next-day"]);
+      calendar.append(...navigationOrder.filter(control => !primaryTime.has(control.id)),
+        ...eventsOrder.filter(control => control.id !== "temporal-day-detail"), ...footerOrder);
+    } else {
+      if (menu.open) menu.close();
+      heading.prepend(title);
+      header.append(primary, tools, explorer);
+      rhythmControls.prepend(date);
+      setTimeExpanded(true);
+    }
+  };
+  for (const panel of [compact, dock.querySelector("#temporal-day-detail")]) {
+    panel.addEventListener("toggle", () => {
+      if (panel.open && document.body.classList.contains("mobile-map")) {
+        const other = panel === compact ? dock.querySelector("#temporal-day-detail") : compact;
+        other.open = false;
+      }
+    });
+  }
+  document.addEventListener("pointerdown", event => {
+    if (event.target.closest("#mobile-map-menu") || event.target.closest(MOBILE_MENU_SELECTOR)) return;
+    closeMobileMenus(event.target);
+  });
+  mq.addEventListener("change", arrange);
+  arrange();
+}
+
 function installPresentationControls() {
   const header = document.querySelector("header");
   const title = header.querySelector("strong");
@@ -1868,7 +2402,7 @@ function installPresentationControls() {
   const heading = document.createElement("div");
   heading.className = "cartografia-heading";
   heading.append(title, installCartographyDocumentation(cartographyDocumentation));
-  primary.append(heading, modes);
+  primary.append(heading);
   primary.append(document.querySelector("#theme-light"));
   const tools = document.createElement("div"); tools.className="presentation-tools";
   header.insertBefore(tools, header.querySelector("#mode-control"));
@@ -1876,13 +2410,22 @@ function installPresentationControls() {
   zoom.setAttribute("role","group"); zoom.setAttribute("aria-label","Zoom de la cartografía");
   zoom.innerHTML='<button type="button" id="zoom-minus" aria-label="Alejar">−</button><input id="zoom-range" type="range" min="100" max="700" step="5" value="100" aria-label="Nivel de zoom"><button type="button" id="zoom-plus" aria-label="Acercar">+</button><output id="zoom-percent" for="zoom-range">100%</output>';
   document.querySelector("#zoom").hidden = true;
-  tools.append(zoom, document.querySelector("#fit"),document.querySelector("#reset"),document.querySelector("#all"));
+  const reset = document.querySelector("#reset");
+  reset.textContent = "Restablecer encuadre";
+  const mapTools = document.createElement("details");
+  mapTools.className = "map-tools-disclosure";
+  mapTools.open = true;
+  mapTools.innerHTML = '<summary>Mapa</summary><div class="map-tools-controls"></div>';
+  const mapToolsControls = mapTools.querySelector(".map-tools-controls");
+  mapToolsControls.append(zoom, document.querySelector("#fit"), reset, document.querySelector("#all"));
+  tools.append(modes, mapTools);
   const explorer = document.querySelector("#mode-control");
-  const filters = document.createElement("details"); filters.className="presentation-filters";
+  const filters = document.createElement("details"); filters.className="presentation-filters"; filters.hidden = true;
   filters.innerHTML='<summary>Filtros de exploración</summary><div class="presentation-settings-content"></div>';
-  for (const id of ["only-intersections","show-alternatives","show-terminal-options","show-references","show-context"]) filters.querySelector("div").append(document.querySelector(`#${id}`).closest("label"));
-  explorer.append(filters); tools.append(explorer);
+  for (const [id] of ACCESS_FILTERS) filters.querySelector("div").append(document.querySelector(`#${id}`).closest("label"));
+  explorer.querySelector(".exploration-context").append(filters);
   header.querySelector("small")?.setAttribute("hidden", "");
+  installMobileLayout(header, primary, tools, explorer, mapTools);
   const slider = document.querySelector("#zoom-range");
   slider.addEventListener("input",()=> setPresentationZoom(Number(slider.value)));
   document.querySelector("#zoom-minus").addEventListener("click",()=>setPresentationZoom(100*zoomFitWidth()/viewBox[2]/1.25));
@@ -1890,7 +2433,7 @@ function installPresentationControls() {
   fitFullView();
   document.addEventListener("keydown", event => {
     if (event.key !== "Escape") return;
-    closeDetail(true);
+    if (!closeMobileMenus()) closeDetail(true);
   });
 }
 function zoomFitWidth() {

@@ -670,7 +670,7 @@
       "Id": "n-68c717da6d93",
       "Tipo": "institution",
       "Clase_nodo": "Institución",
-      "Label": "Unión Hijos de Morgadáns",
+      "Label": "Hijos de Morgadanes",
       "Estado_acceso": "Respuesta inicial sin continuidad"
     },
     {
@@ -6604,7 +6604,7 @@
     {
       "Id_subred": "s-dd7b92c978e2",
       "Ambito": "Colectividades",
-      "Nombre": "Morgadáns"
+      "Nombre": "Hijos de Morgadanes"
     },
     {
       "Id_subred": "s-0c7de2d39ca0",
@@ -6662,213 +6662,478 @@
       "Nombre": "Portugal y prolongaciones"
     }
   ],
+  "envolventes_semanticas": [
+    {
+      "Id_envolvente": "envolvente-1",
+      "Actores_semanticos": [
+        "n-b6fbe22bb7cd",
+        "n-d7e61db3749e",
+        "n-0b7beecddaf3",
+        "n-23edab8b4269",
+        "n-5290557bedcf",
+        "n-65b4bf5b6f46",
+        "n-d36d1a7096df",
+        "n-076b75ca4230"
+      ]
+    },
+    {
+      "Id_envolvente": "envolvente-2",
+      "Actores_semanticos": [
+        "n-df5a48b049bf",
+        "n-9df68bb864c0",
+        "n-fd9518f5dcca",
+        "n-526d51ad1fd2",
+        "n-6a7b3ff88c46",
+        "investigator",
+        "n-a48e2410b892"
+      ]
+    },
+    {
+      "Id_envolvente": "envolvente-3",
+      "Actores_semanticos": [
+        "n-2aff5ed24bb2",
+        "n-74d963fffc73",
+        "n-f4a29172ca2a",
+        "n-6dac206c9ca5",
+        "n-12178fcb7c38",
+        "n-9891397e947a",
+        "n-1bd41636748a",
+        "n-7fc7f646458f",
+        "n-4a7d494aba89",
+        "n-3b9c1b195ca3",
+        "n-fe89e289a12f",
+        "n-0cf1f0806a82"
+      ]
+    },
+    {
+      "Id_envolvente": "envolvente-4",
+      "Actores_semanticos": [
+        "n-beccd95329f7",
+        "n-8bec2e4d1f41",
+        "n-bd5f6c0ac9f7",
+        "n-fa9a5236c5f6",
+        "n-0ba81b2b9fbb",
+        "n-311564c63476",
+        "n-6f4fa38472f2",
+        "n-25cea907abae",
+        "n-d38d37df04cc",
+        "n-c57f9f77df7d",
+        "n-1762196dede0",
+        "n-93ec50648014",
+        "n-3502fd41cf33"
+      ]
+    },
+    {
+      "Id_envolvente": "envolvente-5",
+      "Actores_semanticos": [
+        "n-fa9a5236c5f6",
+        "n-db75304af9a4",
+        "n-d16e9645b195",
+        "n-a6714b1030c4",
+        "n-00e6c581d327",
+        "n-65b4bf5b6f46",
+        "n-6e94af5050e7",
+        "n-cd953956b7ff",
+        "n-b8af07abf53d",
+        "n-931f9ecb4763",
+        "n-a767ed242b0c",
+        "n-d51bd6e412a5",
+        "n-c5d57119561d"
+      ]
+    },
+    {
+      "Id_envolvente": "envolvente-6",
+      "Actores_semanticos": [
+        "n-beccd95329f7",
+        "n-b6fbe22bb7cd",
+        "n-6a891e6234bb",
+        "n-d7e61db3749e",
+        "n-0b7beecddaf3",
+        "n-fa9a5236c5f6",
+        "n-5290557bedcf",
+        "n-d16e9645b195",
+        "n-f98fd7b00253",
+        "n-1dc45b32d297",
+        "n-973a815d57d2",
+        "n-e4b5a228efb8",
+        "n-664f1c08e1ac",
+        "n-c51298ce95f7",
+        "n-fe1c8ff9fc41",
+        "n-9e5d22d018e5",
+        "n-541c1fac478f",
+        "n-65b4bf5b6f46",
+        "n-f2477456c97f",
+        "n-0e0bde45f886",
+        "n-2ec2bba04638",
+        "n-7fe6fd172b0f",
+        "n-5a54a4b46134",
+        "n-fda0f433b7f5",
+        "n-ccb3fbf6180a",
+        "n-2dd7a1703b0c",
+        "n-ad43a1142f13",
+        "n-68c717da6d93",
+        "n-b560bba64902",
+        "n-74ab1c600282",
+        "n-d07f6172a5f1",
+        "n-668e9e2e2cb0",
+        "n-b6d830503997"
+      ]
+    },
+    {
+      "Id_envolvente": "envolvente-7",
+      "Actores_semanticos": [
+        "n-fa9a5236c5f6",
+        "n-47a975be2691",
+        "n-b3b4ddd05c87",
+        "n-9c34719995f8",
+        "n-65b4bf5b6f46",
+        "n-d9168898dbab",
+        "n-13b0578d6646",
+        "n-7447c6bd160a",
+        "n-df001654577f",
+        "n-3488e8e2cf7f",
+        "n-18637a94f97d",
+        "n-346d4da5585b",
+        "n-a07d50e0463a"
+      ]
+    },
+    {
+      "Id_envolvente": "envolvente-8",
+      "Actores_semanticos": [
+        "n-f3f1282ff387",
+        "n-b6fbe22bb7cd",
+        "n-bd5f6c0ac9f7",
+        "n-8a43544162ec",
+        "n-d7e61db3749e",
+        "n-0ba81b2b9fbb",
+        "n-d0838a797159",
+        "n-c8ff53e28283",
+        "n-b9ad24c42c7b",
+        "n-a6314a6af4ad",
+        "n-3e9130cdc21b",
+        "n-9b661f13c17b",
+        "n-569df61f0c4e",
+        "n-d82b224ca643",
+        "n-666bff8b65af",
+        "n-7d1d3cfb9bdb",
+        "n-9f5c538556da",
+        "n-e2641f9af573",
+        "n-ddb8cf44cf46",
+        "n-7b144f043ad8",
+        "n-720742e4407c",
+        "n-d66b5fb1997b",
+        "n-32d72da46f5e",
+        "n-7e3810acebc8",
+        "n-7a45dcc55b0b",
+        "n-0cf1f0806a82",
+        "n-d4abaf078d9b",
+        "n-645cae61ba03",
+        "n-09482039bc17",
+        "n-7c95001619a9",
+        "n-51242175b24d",
+        "n-df0bab7a045a",
+        "n-620c0cb60947",
+        "n-a61dd54ff647",
+        "n-43ca9d02f689",
+        "n-18761c25c962",
+        "n-fc09fc6bd7a4",
+        "n-076b75ca4230"
+      ]
+    },
+    {
+      "Id_envolvente": "envolvente-9",
+      "Actores_semanticos": [
+        "n-8bec2e4d1f41",
+        "n-fa9a5236c5f6",
+        "n-d8056ea2ee48",
+        "n-89f7a949c6d9",
+        "n-e6507e878b0f",
+        "n-1f054f268edb",
+        "n-3067c041b349",
+        "n-541c1fac478f",
+        "n-9c34719995f8",
+        "n-c0367e938fac",
+        "n-65b4bf5b6f46",
+        "n-bcc3acf07e59",
+        "n-9891397e947a",
+        "n-0e0bde45f886",
+        "n-14029dc6ddae",
+        "n-d21f639a9363",
+        "n-73865fc376dc",
+        "n-7076106d1b1d",
+        "n-7fc7f646458f",
+        "n-e2641f9af573",
+        "n-555b3add9c9e",
+        "n-3b9c1b195ca3",
+        "n-6485b0f0a569",
+        "n-3488e8e2cf7f",
+        "n-ee91ba5316c7",
+        "n-8a364944d379",
+        "n-d2ce17b81d4f",
+        "n-42a21a0db94c",
+        "n-d51bd6e412a5"
+      ]
+    }
+  ],
   "puertas_tabla": [
     {
       "Id_nodo": "n-8a43544162ec",
+      "Id_arista": "r-97b65d3d93b6",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-6a891e6234bb",
+      "Id_arista": "r-2192e5e5c54d",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-fa9a5236c5f6",
+      "Id_arista": "r-03464e41248b",
       "Clase": "Contacto directo con derivaciones"
     },
     {
       "Id_nodo": "n-0ba81b2b9fbb",
+      "Id_arista": "r-6f86efddfb3c",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-d0838a797159",
+      "Id_arista": "r-c35d5e09ed20",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-c8ff53e28283",
+      "Id_arista": "r-379c6a808d00",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-b9ad24c42c7b",
+      "Id_arista": "r-1889920763c8",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-d8056ea2ee48",
+      "Id_arista": "r-763a81c7103b",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-a6314a6af4ad",
+      "Id_arista": "r-ac6e082dab47",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-df0bab7a045a",
+      "Id_arista": "r-558d0594fea9",
       "Clase": "Intento o gestión no concretada"
     },
     {
       "Id_nodo": "n-d66b5fb1997b",
+      "Id_arista": "r-b9a886f3389e",
       "Clase": "Intento o gestión no concretada"
     },
     {
       "Id_nodo": "n-fd9518f5dcca",
+      "Id_arista": "r-4093876f1a78",
       "Clase": "Intento o gestión no concretada"
     },
     {
       "Id_nodo": "n-df5a48b049bf",
+      "Id_arista": "r-0896ed987160",
       "Clase": "Intento o gestión no concretada"
     },
     {
       "Id_nodo": "n-9f5c538556da",
+      "Id_arista": "r-c59996d259ea",
       "Clase": "Intento o gestión no concretada"
     },
     {
       "Id_nodo": "n-18761c25c962",
+      "Id_arista": "r-1735050b77c4",
       "Clase": "Intento o gestión no concretada"
     },
     {
       "Id_nodo": "n-311564c63476",
+      "Id_arista": "r-3aec9cb55c1b",
       "Clase": "Contacto directo con derivaciones"
     },
     {
       "Id_nodo": "n-65b4bf5b6f46",
+      "Id_arista": "r-951510de112b",
       "Clase": "Contacto directo con derivaciones"
     },
     {
       "Id_nodo": "n-a767ed242b0c",
+      "Id_arista": "r-5c54ea2797cd",
       "Clase": "Contacto directo con derivaciones"
     },
     {
       "Id_nodo": "n-00e6c581d327",
+      "Id_arista": "r-ee9b8eac6df4",
       "Clase": "Contacto directo con derivaciones"
     },
     {
       "Id_nodo": "n-b8af07abf53d",
+      "Id_arista": "r-7d6d30a0f8e7",
       "Clase": "Contacto directo con derivaciones"
     },
     {
       "Id_nodo": "n-13b0578d6646",
+      "Id_arista": "r-9d3b9060f32a",
       "Clase": "Contacto directo con derivaciones"
     },
     {
       "Id_nodo": "n-74ab1c600282",
+      "Id_arista": "r-9a1d59b4d6ce",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-f98fd7b00253",
+      "Id_arista": "r-552a617c7b39",
       "Clase": "Contacto directo con derivaciones"
     },
     {
       "Id_nodo": "n-e4b5a228efb8",
+      "Id_arista": "r-3778d73b3205",
       "Clase": "Contacto directo con derivaciones"
     },
     {
       "Id_nodo": "n-b560bba64902",
+      "Id_arista": "r-a2c936e278de",
       "Clase": "Intento o gestión no concretada"
     },
     {
       "Id_nodo": "n-ad43a1142f13",
+      "Id_arista": "r-5b4700891d49",
       "Clase": "Intento o gestión no concretada"
     },
     {
       "Id_nodo": "n-68c717da6d93",
+      "Id_arista": "r-0e124191cc33",
       "Clase": "Contacto directo con derivaciones"
     },
     {
       "Id_nodo": "n-7fe6fd172b0f",
+      "Id_arista": "r-a6c01f1329cd",
       "Clase": "Intento o gestión no concretada"
     },
     {
       "Id_nodo": "n-645cae61ba03",
+      "Id_arista": "r-f488d17480a5",
       "Clase": "Contacto directo con derivaciones"
     },
     {
       "Id_nodo": "n-ccb3fbf6180a",
+      "Id_arista": "r-ac0f8bce5368",
       "Clase": "Intento o gestión no concretada"
     },
     {
       "Id_nodo": "n-973a815d57d2",
+      "Id_arista": "r-42969f2c8645",
       "Clase": "Intento o gestión no concretada"
     },
     {
       "Id_nodo": "n-5a54a4b46134",
+      "Id_arista": "r-8a0f08eb1136",
       "Clase": "Intento o gestión no concretada"
     },
     {
       "Id_nodo": "n-a61dd54ff647",
+      "Id_arista": "r-00830c674cf0",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-b3b4ddd05c87",
+      "Id_arista": "r-662d24c819a3",
       "Clase": "Intento o gestión no concretada"
     },
     {
       "Id_nodo": "n-df001654577f",
+      "Id_arista": "r-86234721180f",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-18637a94f97d",
+      "Id_arista": "r-03bac4f966b2",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-3488e8e2cf7f",
+      "Id_arista": "r-4c6a6e2b427c",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-541c1fac478f",
+      "Id_arista": "r-5f54d76a9270",
       "Clase": "Intento o gestión no concretada"
     },
     {
       "Id_nodo": "n-f2477456c97f",
+      "Id_arista": "r-75b7bf47cf77",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-89f7a949c6d9",
+      "Id_arista": "r-584fde167140",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-bcc3acf07e59",
+      "Id_arista": "r-e7a60f921682",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-e6507e878b0f",
+      "Id_arista": "r-0e459d8e68dd",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-42a21a0db94c",
+      "Id_arista": "r-f8c23805af58",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-7e3810acebc8",
+      "Id_arista": "r-8276758fd51e",
       "Clase": "Intento o gestión no concretada"
     },
     {
       "Id_nodo": "n-526d51ad1fd2",
+      "Id_arista": "r-3aa45c66f1e0",
       "Clase": "Intento o gestión no concretada"
     },
     {
       "Id_nodo": "n-d2ce17b81d4f",
+      "Id_arista": "r-af1c5c0f7c85",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-1f054f268edb",
+      "Id_arista": "r-150e22735116",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-c57f9f77df7d",
+      "Id_arista": "r-3c06fc6837f9",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-2dd7a1703b0c",
+      "Id_arista": "r-46ce567c1e40",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-931f9ecb4763",
+      "Id_arista": "r-c0872acfdbb9",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-6f4fa38472f2",
+      "Id_arista": "r-c14d40fa2519",
       "Clase": "Contacto directo sin derivaciones"
     },
     {
       "Id_nodo": "n-c5d57119561d",
+      "Id_arista": "r-34dc4498140c",
       "Clase": "Contacto directo sin derivaciones"
     }
   ],

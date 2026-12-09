@@ -8,7 +8,7 @@
     "portal": "https://portalcientifico.uned.es/investigadores/2057037/detalle",
     "ambito": "España · Uruguay",
     "anio": 2026,
-    "version": "0.9",
+    "version": "0.9.1",
     "fecha_cierre": null,
     "doi": null,
     "repositorio_publico": null,
@@ -16,7 +16,7 @@
     "licencia_codigo": "MIT",
     "licencia_contenidos": "CC BY-NC-ND 4.0",
     "estado_edicion": "Edición preliminar",
-    "fecha_actualizacion": "2026-12-08"
+    "fecha_actualizacion": "2026-12-09"
   },
   "apartados": [
     {
@@ -668,17 +668,17 @@
         },
         {
           "tipo": "parrafo",
-          "texto": "**Versión 0.9 · Edición preliminar**",
+          "texto": "**Versión 0.9.1 · Edición preliminar**",
           "partes": [
             {
-              "texto": "Versión 0.9 · Edición preliminar",
+              "texto": "Versión 0.9.1 · Edición preliminar",
               "estilo": "strong"
             }
           ]
         },
         {
           "tipo": "parrafo",
-          "texto": "Actualización de esta edición: 8 de diciembre de 2026. La versión 1.0 se reserva para el cierre de la etapa uruguaya del trabajo de campo."
+          "texto": "Actualización de esta edición: 9 de diciembre de 2026. La versión 1.0 se reserva para el cierre de la etapa uruguaya del trabajo de campo."
         },
         {
           "tipo": "parrafo",
